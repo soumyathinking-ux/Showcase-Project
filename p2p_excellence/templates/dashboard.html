@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>P2P Process Excellence Diagnostic</title>
+<title>P2P Dashboard</title>
 <style>
 .viz-root {
   color-scheme: light;
@@ -70,6 +70,13 @@ body.viz-root {
   background: var(--page); color: var(--text-primary);
   font-size: 14px; line-height: 1.45;
 }
+nav.site { background: #111; color: #fff; font-size: 14px; }
+nav.site .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; flex-wrap: wrap; }
+nav.site a { color: #fff; text-decoration: none; padding: 10px 10px; display: inline-flex; align-items: center; }
+nav.site a:hover { text-decoration: underline; }
+nav.site .brand { font-weight: 700; display: inline-flex; gap: 8px; align-items: center; padding-left: 0; }
+nav.site .brand i { width: 16px; height: 16px; background: #e4002b; display: inline-block; }
+nav.site a[aria-current=page] { box-shadow: inset 0 -3px 0 #e4002b; }
 header.top {
   position: sticky; top: 0; z-index: 10;
   background: var(--surface-1); border-bottom: 1px solid var(--border);
@@ -148,6 +155,12 @@ footer code { font-size: 11px; }
 </style>
 </head>
 <body class="viz-root">
+<nav class="site" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="./"><i aria-hidden="true"></i>P2P Process Excellence</a>
+    <div><a href="./">Case study</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="report.html">Report</a><a href="https://github.com/soumyathinking-ux/Showcase-Project">Code ↗</a></div>
+  </div>
+</nav>
 <header class="top">
   <div class="wrap">
     <div>
@@ -385,7 +398,7 @@ function renderInsights(d) {
   }
   const top2 = d.defects.slice(0, 2);
   if (top2.length && top2[0].total_cost_inr > 0)
-    items.push(`<b>${esc(top2[0].label)}</b> and <b>${esc(top2[1].label.toLowerCase())}</b> make up ${pct(top2[1].cumulative_share)} of the ${fmtINR(d.defects.reduce((a, x) => a + x.total_cost_inr, 0))} cost of poor quality, although ${esc(top2[0].label.toLowerCase())} happens in only ${fmtInt(top2[0].occurrences)} cases.`);
+    items.push(`<b>${esc(top2[0].label)}</b> and <b>${esc(top2[1].label)}</b> make up ${pct(top2[1].cumulative_share)} of the ${fmtINR(d.defects.reduce((a, x) => a + x.total_cost_inr, 0))} cost of poor quality. The first happens in only ${fmtInt(top2[0].occurrences)} cases, so ranking by cost rather than count changes the priorities.`);
   items.push(`Only <b>${pct(d.kpis.discount_capture_rate)}</b> of invoices on 2/10 terms are paid within 10 days, so <b>${fmtINR(d.missed_discounts_inr)}</b> of discounts are missed each year.`);
   const pv = d.problem_vendors;
   if (pv.length) items.push(`${pv.length} vendor${pv.length > 1 ? "s" : ""} (${pv.map((x) => esc(x.vendor)).join(", ")}) ${pv.length > 1 ? "have" : "has"} match-exception rates at least <b>2× the ${pct(d.kpis.match_exception_rate, 1)} average</b> and cause ${pct(pv.reduce((a, x) => a + x.share_of_exceptions, 0))} of all exceptions. That is a master-data problem, not an AP one.`);

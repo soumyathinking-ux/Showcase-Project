@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Process Excellence Case Study</title>
+<meta name="description" content="Process mining and Lean Six Sigma diagnostic of a year of Procure-to-Pay data: {{TOTAL_VALUE}} a year of improvements, prioritised into a 90-day roadmap.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fixing purchase-to-pay is worth {{TOTAL_VALUE_WORDS}} a year">
+<meta property="og:description" content="A Procure-to-Pay process excellence case study: process mining, Lean Six Sigma and a costed 90-day roadmap.">
+<meta property="og:url" content="{{SITE_URL}}">
+<meta property="og:image" content="{{SITE_URL}}img/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="./"><i aria-hidden="true"></i>P2P Process Excellence</a>
+    <div class="links">
+      <a href="./" aria-current="page">Case study</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="report.html">Report</a>
+      <a href="{{REPO_URL}}">Code ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">Case study · Procure-to-Pay diagnostic for a fictional manufacturer</p>
+        <h1 class="wide">Fixing purchase-to-pay is worth {{TOTAL_VALUE_WORDS}} a year</h1>
+        <p class="lede">I mined a year of purchasing data to see how the process really runs, measured its waste and defects with Lean Six Sigma, and turned the findings into seven costed initiatives and a 90-day roadmap.</p>
+        <div class="ctas">
+          <a class="btn primary" href="dashboard.html">Open the dashboard →</a>
+          <a class="btn" href="report.html">Read the executive summary</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <p class="big wide">{{QUICK_VALUE}}</p>
+        <p class="big-cap">of that value ({{QUICK_SHARE}}) comes from quick wins that can go live in the first 30 days.</p>
+      </div>
+    </div>
+  </div>
+  <div class="line">
+    <div class="wrap">
+      <div class="fig" id="line" role="img" aria-label="The P2P process drawn as a line: nine stations from requisition to payment, the median wait between each, and the main rework loops."></div>
+      <div class="fig-cap">
+        <span><b>The P2P line.</b> Median wait between steps, mined from {{EVENTS}} events.</span>
+        <span class="key"><b></b>designed path</span>
+        <span class="key"><b class="r"></b>bottleneck / deviation</span>
+        <span class="key"><b class="d"></b>supplier lead time or payment terms (not waste)</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="kpis">
+      <div class="kpi"><div class="v wide">{{TOUCHLESS}}</div><div class="l">of orders run touchless</div><div class="c">no approvals, rework or exceptions</div></div>
+      <div class="kpi"><div class="v wide">{{SIGMA}}</div><div class="l">process sigma level</div><div class="c">{{DPMO}} defects per million opportunities</div></div>
+      <div class="kpi"><div class="v wide">{{CYCLE}}</div><div class="l">median cycle time</div><div class="c">requisition to ready-to-pay · P90 {{P90}}</div></div>
+      <div class="kpi"><div class="v wide">{{DISCOUNT}}</div><div class="l">of early-payment discounts captured</div><div class="c">{{MISSED}} missed each year</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="brief">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="wide">The brief</h2>
+      <p>Kestrel Components, a fictional Indian manufacturer, felt that buying was slow and that suppliers complained about payments, but nobody could say where the time and money went. The ask: find out from the data, and come back with a prioritised plan.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Purchase orders</dt><dd>{{CASES}}</dd></div>
+      <div><dt>Process events</dt><dd>{{EVENTS}}</dd></div>
+      <div><dt>Spend analysed</dt><dd>{{SPEND}}</dd></div>
+      <div><dt>Plants · categories</dt><dd>5 · 5</dd></div>
+    </dl>
+    <div class="steps">
+      <div class="step"><h3>Discover</h3><p>Rebuild the real process from ERP event data: every path, loop and workaround.</p><span class="tool">Process map · variant analysis · conformance</span></div>
+      <div class="step"><h3>Measure</h3><p>Baseline speed and quality: where time waits, which defects occur and what they cost.</p><span class="tool">Cycle time · DPMO · sigma · first-pass yield</span></div>
+      <div class="step"><h3>Analyse</h3><p>Separate root causes by plant, vendor and category, and test stability over time.</p><span class="tool">Pareto · I-MR control chart · root cause</span></div>
+      <div class="step"><h3>Improve</h3><p>Size each lever in rupees, rank by value and effort, and sequence it into waves.</p><span class="tool">Value case · prioritisation · roadmap</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="findings" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="wide">What the data shows</h2>
+      <p>Six findings, each traceable to the event log. The interactive dashboard lets you filter every one of them by plant and spend category.</p>
+    </div>
+    {{FINDINGS}}
+  </div>
+</section>
+
+<section class="band board" id="roadmap">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 class="wide">The 90-day plan</h2>
+        <p class="callout wide">{{TOTAL_VALUE}}</p>
+        <p class="muted">a year across seven initiatives, sequenced so that the quick wins fund the bigger changes.</p>
+      </div>
+      <div class="scroll">
+        <table class="tt">
+          <thead><tr><th>Wave</th><th>Initiative</th><th>Owner</th><th>Effort</th><th class="r">Value / year</th></tr></thead>
+          <tbody>{{ROADMAP}}</tbody>
+          <tfoot><tr><td></td><td>Total</td><td></td><td></td><td class="r">{{TOTAL_VALUE}}</td></tr></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="explore">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="wide">Explore the work</h2>
+      <p>The full analysis is reproducible with one command, and the same pipeline runs on a real ERP or process-mining export.</p>
+    </div>
+    <div class="cards">
+      <a class="shot" href="dashboard.html">
+        <img src="img/overview.png" alt="Screenshot of the interactive dashboard: KPI tiles and key findings" width="2720" height="1220">
+        <div><h3>Interactive dashboard →</h3><p>Process map, variants, bottlenecks, control chart, Pareto, conformance and the business case, filterable by plant and category.</p></div>
+      </a>
+      <div class="stack-cards">
+        <a class="tile" href="report.html"><h3>Executive summary →</h3><p>Answer-first write-up: baseline, findings, recommendations, roadmap and how to sustain the gains.</p></a>
+        <a class="tile" href="{{REPO_URL}}"><h3>Source code ↗</h3><p>Python pipeline with 21 tests and CI: event-log generator, mining, Lean Six Sigma metrics, value case, this site.</p></a>
+        <div class="tile" style="border-top-width:1px">
+          <h3>Toolkit</h3>
+          <div class="chips">
+            <span class="chip">Process mining</span><span class="chip">Lean</span><span class="chip">Six Sigma</span>
+            <span class="chip">Statistical process control</span><span class="chip">Value case</span>
+            <span class="chip">Python · pandas</span><span class="chip">Data visualisation</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>About the data.</b> Kestrel Components is fictional and the event log is synthetic (seed 42), generated with realistic P2P problems built in so the method has signal to find. Cost assumptions are illustrative and listed in the dashboard.</p>
+    <p><a href="{{REPO_URL}}">View the source on GitHub ↗</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const DATA = {{LINE_DATA}};
+  const box = document.getElementById("line");
+  const NS = "http://www.w3.org/2000/svg";
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+
+  function draw() {
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W || !H) return;
+    const n = DATA.stations.length;
+    const vertical = W < 720;
+    let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">`;
+    const P = [];
+    if (!vertical) {
+      const x0 = 56, x1 = W - 56, y = Math.round(H * 0.4);
+      for (let i = 0; i < n; i++) P.push([x0 + (i * (x1 - x0)) / (n - 1), y]);
+    } else {
+      const y0 = 26, y1 = H - 26, x = 78;
+      for (let i = 0; i < n; i++) P.push([x, y0 + (i * (y1 - y0)) / (n - 1)]);
+    }
+    const seg = (i) => `M${P[i][0]},${P[i][1]} L${P[i + 1][0]},${P[i + 1][1]}`;
+    const red = css("--red");
+
+    // Branch loops sit behind the track; labels carry a halo so crossings stay legible.
+    // In the narrow layout they are listed as notes beside the line instead.
+    if (!vertical) DATA.loops.forEach((l) => {
+      const a = P[l.from], b = P[l.to];
+      const up = l.side === "up" ? -1 : 1;
+      const h = (up < 0 ? 70 : 64 + 16 * Math.abs(l.to - l.from)) * up;
+      s += `<path d="M${a[0]},${a[1]} C${a[0]},${a[1] + h} ${b[0]},${b[1] + h} ${b[0]},${b[1]}" fill="none" stroke="${red}" stroke-width="2.5"/>`;
+      const mx = (a[0] + b[0]) / 2, my = a[1] + h * 0.75 + (up < 0 ? -9 : 18);
+      s += `<text x="${mx}" y="${my}" text-anchor="middle" class="hotlbl">${esc(l.text)}</text>`;
+    });
+
+    // main track, segment by segment, with the median wait above each
+    for (let i = 0; i < n - 1; i++) {
+      const kind = DATA.kinds[i];
+      const ext = kind === "ext";
+      s += `<path d="${seg(i)}" stroke="${ext ? css("--grey") : kind === "hot" ? red : css("--track")}" stroke-width="${ext ? 3 : 6}" ${ext ? 'stroke-dasharray="7 6"' : ""} fill="none"/>`;
+      const mx = (P[i][0] + P[i + 1][0]) / 2, my = (P[i][1] + P[i + 1][1]) / 2;
+      const hot = kind === "hot" ? `style="fill:${red};font-weight:700"` : "";
+      if (!vertical) {
+        s += `<text x="${mx}" y="${my - 12}" text-anchor="middle" class="wt" ${hot}>${esc(DATA.waits[i])}</text>`;
+        if (kind === "hot") s += `<text x="${mx}" y="${my - 32}" text-anchor="middle" class="hotlbl">${esc(DATA.hot_note)}</text>`;
+      } else {
+        s += `<text x="${P[i][0] - 14}" y="${my + 4}" text-anchor="end" class="wt" ${hot}>${esc(DATA.waits[i])}</text>`;
+      }
+    }
+
+    // stations
+    DATA.stations.forEach((name, i) => {
+      const [x, y] = P[i];
+      const end = i === 0 || i === n - 1;
+      s += `<circle cx="${x}" cy="${y}" r="${end ? 10 : 8}" fill="${css("--bg")}" stroke="${css("--track")}" stroke-width="4"/>`;
+      if (!vertical) s += `<text x="${x}" y="${y + 32}" text-anchor="middle" class="lbl">${esc(name)}</text>`;
+      else s += `<text x="${x + 22}" y="${y + 5}" class="lbl">${esc(name)}</text>`;
+    });
+    if (vertical) {
+      const notes = [{ i: 3, t: DATA.hot_note }, ...DATA.loops.map((l) => ({ i: Math.max(l.from, l.to), t: l.text }))];
+      const used = {};
+      notes.forEach((it) => {
+        const [x, y] = P[it.i];
+        const k = (used[it.i] = (used[it.i] || 0) + 1);
+        s += `<text x="${x + 22}" y="${y + 6 + 17 * k}" class="hotlbl" style="font-size:12px">${esc(it.t)}</text>`;
+      });
+    }
+    if (!calm.matches) {
+      const path = P.map((p, i) => `${i ? "L" : "M"}${p[0]},${p[1]}`).join("");
+      s += `<circle r="5" fill="${css("--red")}"><animateMotion dur="9s" repeatCount="indefinite" path="${path}" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle>`;
+    }
+    s += "</svg>";
+    box.innerHTML = s;
+  }
+  const ro = new ResizeObserver(draw);
+  ro.observe(box);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  calm.addEventListener("change", draw);
+}
+</script>
+</body>
+</html>

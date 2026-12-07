@@ -197,3 +197,27 @@ def test_report_mentions_key_sections(synthetic):
     md = build_report(log)
     for heading in ["## The answer first", "## Key findings", "## Recommended initiatives", "## 90-day roadmap"]:
         assert heading in md
+
+
+# ---------- website ----------
+def test_markdown_to_html_subset():
+    from p2p_excellence.site import markdown_to_html
+    out = markdown_to_html("# T\n\nSome **bold** and `code`.\n\n| A | B |\n|---|---|\n| x | 12% |\n\n- one\n- two\n\n1. first\n")
+    assert "<h1>T</h1>" in out and "<strong>bold</strong>" in out and "<code>code</code>" in out
+    assert '<td class="r">12%</td>' in out
+    assert out.count("<li>") == 3 and "<ol>" in out and "<ul>" in out
+
+
+def test_build_site(synthetic, tmp_path):
+    from p2p_excellence.site import build_site
+    log, _ = synthetic
+    pages = build_site(log, tmp_path)
+    assert {p.name for p in pages} == {"index.html", "report.html", "dashboard.html"}
+    assert (tmp_path / "site.css").exists() and (tmp_path / ".nojekyll").exists()
+    for page in pages:
+        text = page.read_text(encoding="utf-8")
+        assert "{{" not in text, page.name
+        for link in ("dashboard.html", "report.html"):
+            assert link in text, (page.name, link)
+    home = (tmp_path / "index.html").read_text(encoding="utf-8")
+    assert "og:image" in home and "What the data shows" in home

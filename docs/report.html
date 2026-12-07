@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Executive Summary</title>
+<meta name="description" content="Executive summary of the Procure-to-Pay process excellence diagnostic.">
+<meta property="og:title" content="P2P Process Excellence: Executive Summary">
+<meta property="og:image" content="https://soumyathinking-ux.github.io/Showcase-Project/img/social-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <div class="wrap">
+    <a class="brand" href="./"><i aria-hidden="true"></i>P2P Process Excellence</a>
+    <div class="links">
+      <a href="./">Case study</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="report.html" aria-current="page">Report</a>
+      <a href="https://github.com/soumyathinking-ux/Showcase-Project">Code ↗</a>
+    </div>
+  </div>
+</nav>
+<main class="band rule" style="border-top:0">
+  <div class="wrap">
+    <article class="doc">
+<h1>Procure-to-Pay Process Excellence Diagnostic: Executive Summary</h1>
+<p><strong>Client:</strong> Kestrel Components Pvt. Ltd. (fictional) · <strong>Scope:</strong> 6,000 purchase orders, ₹254.08 Cr spend, 5 plants, Jan 2025 – Dec 2025 · <strong>Method:</strong> process mining + Lean Six Sigma</p>
+<blockquote>All figures are generated from a synthetic event log by <code>python run_pipeline.py</code>; re-running reproduces them exactly.</blockquote>
+<h2>The answer first</h2>
+<p>P2P at Kestrel works, but it is slow, manual and leaking cash. Only <strong>31%</strong> of POs flow through without human intervention, the process runs at <strong>2.9σ</strong> (87,583 DPMO), and only <strong>27%</strong> of cases follow the designed process. We identified <strong>seven initiatives worth ₹2.37 Cr a year</strong> (0.93% of spend). The two quick wins below can be live within 30 days and deliver most of that value.</p>
+<h2>Baseline</h2>
+<div class="scroll"><table><thead><tr><th>KPI</th><th>Baseline</th><th>Indicative target</th></tr></thead><tbody><tr><td>Median cycle time (requisition → ready to pay)</td><td>15.1 days (P90 26.8)</td><td>&lt; 10 days</td></tr><tr><td>Touchless rate</td><td>31%</td><td>&gt; 60%</td></tr><tr><td>First-pass yield</td><td>62%</td><td>&gt; 85%</td></tr><tr><td>Three-way-match exception rate</td><td>12.7%</td><td>&lt; 5%</td></tr><tr><td>Maverick buying (PO after invoice)</td><td>7.8%</td><td>&lt; 2%</td></tr><tr><td>On-time payment</td><td>91.7%</td><td>&gt; 98%</td></tr><tr><td>2/10 discount capture</td><td>38%</td><td>&gt; 90%</td></tr><tr><td>Process cycle efficiency</td><td>0.47%</td><td>n/a (shows waiting dominates)</td></tr><tr><td>Sigma level</td><td>2.86σ</td><td>4σ+</td></tr></tbody></table></div>
+<h2>Key findings</h2>
+<ol><li><strong>The process has many versions.</strong> The designed happy path covers only 27% of cases; the top 5 variants together cover 64%, and the rest is a long tail of rework and workarounds.</li><li><strong>Approvals are the main internal bottleneck.</strong> The longest internal waits are <em>Approve Purchase Requisition → Create Purchase Order</em> (6,187 days in total, median 21 h); <em>Create Purchase Order → Approve Purchase Order</em> (6,186 days in total, median 32 h); <em>Match Exception → Resolve Match Exception</em> (5,024 days in total, median 150 h). PO approval takes <strong>3.5 days at Pune</strong> vs 0.8 days at Gurugram, which points to approver capacity rather than policy.</li><li><strong>Most of the cost of poor quality comes from two defects.</strong> Maverick buying (PO after invoice) and duplicate payment make up 76% of the ₹1.13 Cr annual cost of poor quality. Duplicate payments are rare (24 cases) but expensive.</li><li><strong>A handful of vendors drive a disproportionate share of rework.</strong> 4 vendors (Crescent Polymers, Pinnacle Cartons, Falcon Alloys, Lotus Castings) have exception rates of 32%–52% against a 12.7% average (2.6–4.1×). They generate 27% of all exceptions, which points to price-master and contract hygiene, not AP performance.</li><li><strong>Cash is left on the table.</strong> Only 38% of invoices on 2/10 terms are paid inside the discount window, which costs ₹1.77 Cr a year.</li><li><strong>Control gaps.</strong> PO raised before goods &amp; invoice (no maverick buying): 467 violations; High-value PO (&gt;₹2.5L) approved: 70 violations; PO price not edited after invoice receipt: 187 violations; Invoice paid exactly once: 24 violations; Paid within agreed terms: 500 violations.</li><li><strong>Special-cause variation.</strong> The I-MR control chart flags weeks 40, 41, 42, 43 above the upper control limit, matching the ERP upgrade window. That is a change-management lesson for the roll-out of the improvements below.</li></ol>
+<h2>Recommended initiatives</h2>
+<div class="scroll"><table><thead><tr><th>#</th><th>Initiative</th><th>What changes</th><th>Owner</th><th>Effort (1–5)</th><th>Priority</th><th>Wave</th><th class="r">Annual value</th></tr></thead><tbody><tr><td>1</td><td>Fast-track 2/10 discount invoices</td><td>Prioritise touchless invoices on discount terms in the daily payment run</td><td>Finance / AP</td><td>2</td><td>Quick win</td><td>0-30 days</td><td class="r">₹1.42 Cr</td></tr><tr><td>2</td><td>Duplicate-payment control</td><td>Pre-payment duplicate check (vendor + amount + invoice no.)</td><td>Finance / AP</td><td>1</td><td>Quick win</td><td>0-30 days</td><td class="r">₹35.9 L</td></tr><tr><td>3</td><td>Guided buying &amp; 'No PO, No Pay'</td><td>Catalogues for MRO / IT, policy enforcement, buyer coaching</td><td>Procurement</td><td>4</td><td>Strategic bet</td><td>61-90 days</td><td class="r">₹34.5 L</td></tr><tr><td>4</td><td>Payment control tower</td><td>Due-date alerts and exception ageing dashboard for AP leads</td><td>Finance / AP</td><td>2</td><td>Quick win</td><td>0-30 days</td><td class="r">₹9.9 L</td></tr><tr><td>5</td><td>PO approval redesign</td><td>Delegation of authority, 2-day SLA, mobile approvals (≈1.0 days saved per approved PO)</td><td>Operations</td><td>3</td><td>Plan later</td><td>31-60 days</td><td class="r">₹6.1 L</td></tr><tr><td>6</td><td>Fix high-exception vendors</td><td>Sync price master and contracts for the 4 vendors with ≥2× average exception rate; vendor scorecards</td><td>Procurement</td><td>3</td><td>Plan later</td><td>31-60 days</td><td class="r">₹5.5 L</td></tr><tr><td>7</td><td>RPA for PO changes &amp; rework</td><td>Bot syncs ERP price changes and resubmits corrected requisitions</td><td>GBS / Automation</td><td>2</td><td>Fill-in</td><td>0-30 days</td><td class="r">₹3.0 L</td></tr><tr><td></td><td><strong>Total</strong></td><td></td><td></td><td></td><td></td><td></td><td class="r"><strong>₹2.37 Cr</strong></td></tr></tbody></table></div>
+<h2>90-day roadmap</h2>
+<ul><li><strong>0-30 days</strong> (₹1.91 Cr/yr): Fast-track 2/10 discount invoices; Duplicate-payment control; Payment control tower; RPA for PO changes &amp; rework</li><li><strong>31-60 days</strong> (₹11.7 L/yr): PO approval redesign; Fix high-exception vendors</li><li><strong>61-90 days</strong> (₹34.5 L/yr): Guided buying &amp; 'No PO, No Pay'</li></ul>
+<h2>Governance &amp; sustainment</h2>
+<ul><li><strong>Control plan:</strong> weekly I-MR chart on cycle time and a p-chart on match-exception rate, reviewed in the P2P operations review; out-of-control signals trigger a root-cause (5-Whys / fishbone) huddle.</li><li><strong>KPI ownership:</strong> touchless rate (GBS lead), discount capture and on-time payment (AP lead), maverick rate (Category managers), PO approval SLA (Plant heads).</li><li><strong>Process mining as a service:</strong> refresh the event log monthly so the variant and conformance views become an always-on control tower, not a one-off study.</li></ul>
+<h2>Method &amp; assumptions</h2>
+<p>Process discovery (directly-follows graph, variant analysis), rule-based conformance checking, Lean waiting-time decomposition and process cycle efficiency, Six Sigma DPMO / sigma level (six defect opportunities per case, 1.5σ shift), I-MR control chart, Pareto analysis, and value/effort prioritisation. Cost assumptions are in <code>p2p_excellence/lean_six_sigma.py</code> (<code>ASSUMPTIONS</code>) and capture rates in <code>p2p_excellence/value_case.py</code>.</p>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Generated by <code>python run_pipeline.py</code> from a synthetic event log for a fictional company. Re-running reproduces every figure.</p>
+    <p><a href="./">← Back to the case study</a></p>
+  </div>
+</footer>
+</body>
+</html>
