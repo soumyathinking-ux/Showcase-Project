@@ -166,6 +166,15 @@ illustrative and listed on the dashboard and in the code.
 - Add root-cause ML (e.g. a decision tree on exception drivers) and a simulation of the to-be process.
 - Track the improvement wave with before/after control charts and a benefits-realisation tracker.
 
+## How I built this
+
+I designed this project and directed the build. [Claude Code](https://claude.com/claude-code), Anthropic's AI coding agent, wrote the code from my instructions.
+
+- **My part:** the idea, the requirements, the process design, and every decision about what to build next and how it should work.
+- **Claude Code's part:** writing the code, tests and documentation to that design.
+
+This is how I like to work: turn an idea into a clear specification, then steer an AI agent through each iteration until the result does what I need. It is the same approach I bring to enterprise automation.
+
 ## Author
 
 **Soumyadeep Sarkar**: [Connect on LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/)
