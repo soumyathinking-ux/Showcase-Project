@@ -5,7 +5,7 @@
 ### 🔗 [View the live case study →](https://soumyathinking-ux.github.io/Showcase-Project/)
 [Case study](https://soumyathinking-ux.github.io/Showcase-Project/) · [Interactive dashboard](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html) · [Executive summary](https://soumyathinking-ux.github.io/Showcase-Project/report.html)
 
-**Author:** Soumyadeep Sarkar · [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/)
+**Author:** Soumyadeep Sarkar · [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/) · Idea and design by me, code written with [Claude Code](https://claude.com/claude-code)
 
 This project re-creates the kind of diagnostic a Process Excellence team runs in the first weeks of a P2P
 transformation:
@@ -168,10 +168,12 @@ illustrative and listed on the dashboard and in the code.
 
 ## How I built this
 
-I designed this project and directed the build. [Claude Code](https://claude.com/claude-code), Anthropic's AI coding agent, wrote the code from my instructions.
+I came up with this diagnostic and designed how it works. [Claude Code](https://claude.com/claude-code), Anthropic's AI coding agent, wrote the code from my instructions.
 
-- **My part:** the idea, the requirements, the process design, and every decision about what to build next and how it should work.
-- **Claude Code's part:** writing the code, tests and documentation to that design.
+- **My part:** the idea, the consulting approach (mine the process, measure it with Lean Six Sigma, find the root causes, cost the fixes), the KPIs and targets, and how the findings are told to an executive audience.
+- **Claude Code's part:** the Python pipeline, the 22 automated tests, the CI workflow, the website and the interactive dashboard, built to that design.
+
+**What this shows:** process excellence and Lean Six Sigma thinking, process mining, KPI design and business-case building, and taking an idea all the way to a tested, published product by directing an AI agent.
 
 This is how I like to work: turn an idea into a clear specification, then steer an AI agent through each iteration until the result does what I need. It is the same approach I bring to enterprise automation.
 
