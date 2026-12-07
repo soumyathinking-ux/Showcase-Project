@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P2P Process Excellence Diagnostic</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface-1: #ffffff;
+  --surface-2: #f3f3f3;
+  --text-primary: #191919;
+  --text-secondary: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11,11,11,0.10);
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --neutral-bar: #c2c2c2;
+  --good: #0aac23;
+  --good-text: #006c10;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --seq-1: #84b9f3; --seq-2: #519ced; --seq-3: #257de0; --seq-4: #1b64be; --seq-5: #0e3d7e;
+  --band: rgba(244,114,48,0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface-1: #191919;
+    --surface-2: #222222;
+    --text-primary: #efefef;
+    --text-secondary: #9c9c9c;
+    --grid: #303030;
+    --axis: #474747;
+    --border: rgba(255,255,255,0.10);
+    --series-1: #338ced;
+    --series-2: #e76624;
+    --neutral-bar: #474747;
+    --good: #0aac23;
+    --good-text: #53c556;
+    --seq-1: #1757ac; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+    --band: rgba(231,102,36,0.16);
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --page: #0b0b0b;
+  --surface-1: #191919;
+  --surface-2: #222222;
+  --text-primary: #efefef;
+  --text-secondary: #9c9c9c;
+  --grid: #303030;
+  --axis: #474747;
+  --border: rgba(255,255,255,0.10);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --neutral-bar: #474747;
+  --good: #0aac23;
+  --good-text: #53c556;
+  --seq-1: #1757ac; --seq-2: #1b64be; --seq-3: #338ced; --seq-4: #6aabf1; --seq-5: #b6d5f8;
+  --band: rgba(231,102,36,0.16);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body.viz-root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--page); color: var(--text-primary);
+  font-size: 14px; line-height: 1.45;
+}
+header.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--surface-1); border-bottom: 1px solid var(--border);
+}
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+.top .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--text-secondary); font-size: 13px; }
+.filters { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
+select, button {
+  font: inherit; color: var(--text-primary); background: var(--surface-1);
+  border: 1px solid var(--axis); border-radius: 8px; padding: 6px 10px; min-width: 150px;
+}
+button { min-width: 0; cursor: pointer; }
+button:hover, select:hover { background: var(--surface-2); }
+main { padding: 24px 0 48px; }
+section { margin-top: 32px; }
+section > h2 { font-size: 17px; margin: 0 0 4px; }
+section > p.lede { color: var(--text-secondary); margin: 0 0 14px; max-width: 900px; }
+.grid { display: grid; gap: 16px; }
+.g-kpi { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g-map { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); }
+@media (max-width: 1000px) { .g-kpi { grid-template-columns: repeat(2, 1fr); } .g-2, .g-3, .g-map { grid-template-columns: 1fr; } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.card h3 { font-size: 14px; margin: 0 0 2px; }
+.card .note { color: var(--text-secondary); font-size: 12px; margin: 0 0 10px; }
+.kpi .label { color: var(--text-secondary); font-size: 12px; }
+.kpi .value { font-size: 28px; font-weight: 600; letter-spacing: -0.02em; margin-top: 2px; }
+.kpi .ctx { color: var(--text-secondary); font-size: 12px; margin-top: 2px; }
+.insights { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; }
+.insights li { display: grid; grid-template-columns: 22px 1fr; align-items: start; }
+.insights .n { font-weight: 600; color: var(--text-secondary); }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--text-secondary); font-size: 11px; font-family: inherit; }
+svg .ink { fill: var(--text-primary); }
+.tick { font-variant-numeric: tabular-nums; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--text-secondary); font-weight: 500; font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--axis); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); white-space: nowrap; }
+.status { display: inline-flex; gap: 5px; align-items: center; font-size: 12px; white-space: nowrap; }
+.status i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.variant { padding: 9px 8px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.variant:hover { background: var(--surface-2); }
+.variant.active { border-color: var(--series-1); background: var(--surface-2); }
+.variant .row1 { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; }
+.variant .bar { height: 6px; background: var(--grid); border-radius: 3px; margin: 5px 0; overflow: hidden; }
+.variant .bar span { display: block; height: 100%; background: var(--series-1); border-radius: 3px; }
+.chips { display: flex; flex-wrap: wrap; gap: 3px; }
+.chip { font-size: 10.5px; padding: 1px 6px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text-primary); }
+.chip.dev { border-color: var(--series-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--text-secondary); align-items: center; margin-bottom: 8px; }
+.legend .sw { display: inline-block; width: 18px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+.controls-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+input[type=range] { accent-color: var(--series-1); }
+.wave h4 { margin: 0 0 6px; font-size: 13px; }
+.wave ul { margin: 0; padding-left: 18px; }
+.wave li { margin: 4px 0; }
+.total { font-size: 13px; color: var(--text-secondary); }
+.dots { letter-spacing: 1px; color: var(--series-1); white-space: nowrap; }
+.dots .off { color: var(--grid); }
+#tip {
+  position: fixed; pointer-events: none; z-index: 50; opacity: 0; transition: opacity .08s;
+  background: var(--surface-1); color: var(--text-primary); border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(0,0,0,.14); border-radius: 8px; padding: 8px 10px; font-size: 12px; max-width: 320px;
+}
+#tip b { font-weight: 600; }
+#tip .muted { color: var(--text-secondary); }
+footer { color: var(--text-secondary); font-size: 12px; border-top: 1px solid var(--border); padding: 20px 0 40px; }
+footer code { font-size: 11px; }
+.hit { stroke: transparent; fill: none; cursor: pointer; }
+</style>
+</head>
+<body class="viz-root">
+<header class="top">
+  <div class="wrap">
+    <div>
+      <h1>Procure-to-Pay Process Excellence Diagnostic</h1>
+      <div class="sub" id="meta"></div>
+    </div>
+    <div class="filters">
+      <label>Plant <select id="f-plant"></select></label>
+      <label>Spend category <select id="f-cat"></select></label>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section style="margin-top:0">
+    <div class="grid g-kpi" id="kpis"></div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h3>Key findings for this selection</h3>
+      <p class="note">Generated from the data in view. Change the filters to compare plants and categories.</p>
+      <ol class="insights" id="insights"></ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>1 · Process discovery: how P2P really runs</h2>
+    <p class="lede">The process map is mined from the event log. Line thickness shows how often a path is taken; colour shows the median wait before the next step. Click a variant to trace it on the map.</p>
+    <div class="grid g-map">
+      <div class="card">
+        <h3>Process map (directly-follows graph)</h3>
+        <div class="controls-row">
+          <label>Show paths used by ≥ <b id="thr-val">2%</b> of cases
+            <input type="range" id="thr" min="0" max="10" step="0.5" value="2"></label>
+        </div>
+        <div class="legend" id="map-legend"></div>
+        <div id="map"></div>
+      </div>
+      <div class="card">
+        <h3>Top process variants</h3>
+        <p class="note">Each variant is a unique end-to-end sequence of steps. <span class="chip dev">orange</span> = a step outside the reference model.</p>
+        <div id="variants"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2 · Lean: where time is lost</h2>
+    <p class="lede">Cycle time runs from the first event until the invoice is cleared to pay. The wait from then until payment is planned payment-term float, and supplier lead time is external, so neither counts as an internal bottleneck.</p>
+    <div class="grid g-2">
+      <div class="card">
+        <h3>Internal bottlenecks: total waiting time</h3>
+        <p class="note">Hand-offs ranked by the days of waiting they add across all cases (frequency × average wait).</p>
+        <div id="bottlenecks"></div>
+      </div>
+      <div class="card">
+        <h3>PO approval wait by plant</h3>
+        <p class="note">Median days from PO creation to approval (POs above ₹2.5 lakh).</p>
+        <div id="plants"></div>
+      </div>
+    </div>
+    <div class="grid g-2" style="margin-top:16px">
+      <div class="card">
+        <h3>Weekly cycle time: I-MR control chart</h3>
+        <p class="note">Weekly median cycle time (days) with control limits at ±3σ from the average moving range.</p>
+        <div class="legend" id="cc-legend"></div>
+        <div id="control"></div>
+      </div>
+      <div class="card">
+        <h3>Where the lead time goes</h3>
+        <p class="note">Total waiting days across all cases, by Lean waste category.</p>
+        <div id="waste"></div>
+        <p class="note" id="pce" style="margin-top:10px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3 · Six Sigma: quality, compliance &amp; cost of poor quality</h2>
+    <p class="lede">Each case has six defect opportunities. Defect costs combine handling effort with direct losses, using the assumptions listed at the bottom of the page.</p>
+    <div class="grid g-2">
+      <div class="card">
+        <h3>Cost of poor quality: Pareto</h3>
+        <p class="note">Annual cost by defect type, largest first, with cumulative share.</p>
+        <div id="pareto"></div>
+      </div>
+      <div class="card">
+        <h3>Three-way-match exceptions by vendor</h3>
+        <p class="note">Top vendors by exception count. Blue bars mark vendors with an exception rate at least 2× the average; grey bars are high-volume vendors with normal rates.</p>
+        <div id="vendors"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Conformance against P2P controls</h3>
+      <p class="note">Rule-based conformance checking of every case against the reference process and policy.</p>
+      <div id="conformance"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4 · Business case &amp; roadmap</h2>
+    <p class="lede" id="bc-lede"></p>
+    <div class="grid g-2">
+      <div class="card">
+        <h3>Prioritisation matrix: value vs. effort</h3>
+        <p class="note">Annual value on a log scale. Quadrants split at the median value and at effort 2.5.</p>
+        <div id="matrix"></div>
+      </div>
+      <div class="card">
+        <h3>90-day roadmap</h3>
+        <p class="note">Sequenced by effort: quick wins first, which also funds the larger changes.</p>
+        <div class="grid g-3" id="roadmap"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>Improvement initiatives</h3>
+      <div id="opps"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" id="foot"></div>
+</footer>
+<div id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (s) => document.querySelector(s);
+const NS = "http://www.w3.org/2000/svg";
+const ALL = "All";
+
+// ---------- formatting ----------
+const fmtInt = (v) => Math.round(v).toLocaleString("en-IN");
+function fmtINR(v) {
+  if (v == null) return "–";
+  const a = Math.abs(v);
+  if (a >= 1e7) return "₹" + (v / 1e7).toFixed(2) + " Cr";
+  if (a >= 1e5) return "₹" + (v / 1e5).toFixed(1) + " L";
+  return "₹" + fmtInt(v);
+}
+const pct = (v, d = 0) => v == null ? "–" : (v * 100).toFixed(d) + "%";
+const days = (v, d = 1) => v == null ? "–" : v.toFixed(d) + " d";
+const hrs = (h) => h == null ? "–" : (h >= 48 ? (h / 24).toFixed(1) + " days" : h.toFixed(0) + " h");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------- tooltip ----------
+const tip = $("#tip");
+function showTip(e, html) {
+  tip.innerHTML = html; tip.style.opacity = 1;
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + pad, y = e.clientY + pad;
+  if (x + w > innerWidth - 8) x = e.clientX - w - pad;
+  if (y + h > innerHeight - 8) y = e.clientY - h - pad;
+  tip.style.left = x + "px"; tip.style.top = y + "px";
+}
+const hideTip = () => (tip.style.opacity = 0);
+function bindTip(el, fn) {
+  el.addEventListener("mousemove", (e) => showTip(e, fn()));
+  el.addEventListener("mouseleave", hideTip);
+}
+
+// ---------- svg helpers ----------
+function svg(w, h) { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`); return s; }
+function el(tag, attrs = {}, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function text(parent, x, y, str, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = str; return t; }
+// Horizontal bar with 4px rounded data-end, square at the baseline.
+function barPath(x0, y, w, h, r = 4) {
+  if (w <= 0) return "";
+  r = Math.min(r, w, h / 2);
+  return `M${x0},${y}H${x0 + w - r}Q${x0 + w},${y} ${x0 + w},${y + r}V${y + h - r}Q${x0 + w},${y + h} ${x0 + w - r},${y + h}H${x0}Z`;
+}
+
+/** Generic horizontal bar chart. rows: [{label, value, valueText, extra, highlight, tip}] */
+function hbars(container, rows, { width = 600, labelW = 230, rowH = 30, barH = 14, extraW = 70 } = {}) {
+  container.innerHTML = "";
+  if (!rows.length) { container.innerHTML = '<p class="note">No data for this selection.</p>'; return; }
+  const valW = 80;
+  const plotW = width - labelW - valW - extraW;
+  const max = Math.max(...rows.map((r) => r.value), 1e-9);
+  const h = rows.length * rowH + 4;
+  const s = svg(width, h);
+  el("line", { x1: labelW, x2: labelW, y1: 0, y2: h, stroke: "var(--axis)" }, s);
+  rows.forEach((r, i) => {
+    const y = i * rowH + (rowH - barH) / 2;
+    const g = el("g", {}, s);
+    text(g, labelW - 8, y + barH / 2 + 4, r.label, { "text-anchor": "end", class: "ink" });
+    const w = (r.value / max) * plotW;
+    el("path", { d: barPath(labelW, y, w, barH), fill: r.highlight === false ? "var(--neutral-bar)" : "var(--series-1)" }, g);
+    text(g, labelW + w + 6, y + barH / 2 + 4, r.valueText, { class: "ink tick" });
+    if (r.extra) text(g, width, y + barH / 2 + 4, r.extra, { "text-anchor": "end", class: "tick" });
+    const hit = el("rect", { x: 0, y: i * rowH, width, height: rowH, fill: "transparent" }, g);
+    if (r.tip) bindTip(hit, () => r.tip);
+  });
+  container.appendChild(s);
+}
+
+// ---------- state ----------
+const state = { plant: ALL, cat: ALL, threshold: 0.02, variant: null };
+const current = () => DATA.slices[`${state.plant}|${state.cat}`];
+
+// ---------- KPIs ----------
+function renderKPIs(d) {
+  const k = d.kpis;
+  const tiles = [
+    ["Purchase orders", fmtInt(k.cases), `${fmtINR(k.spend_inr)} spend`],
+    ["Median cycle time", days(k.median_cycle_days), `P90 ${days(k.p90_cycle_days)} · requisition → ready to pay`],
+    ["Touchless rate", pct(k.touchless_rate), "no approvals, rework or exceptions"],
+    ["First-pass yield", pct(k.first_pass_yield), `${pct(k.happy_path_rate)} follow the happy path exactly`],
+    ["Sigma level", k.sigma_level.toFixed(2) + "σ", `${fmtInt(k.dpmo)} DPMO · ${k.opportunities_per_case} opportunities / case`],
+    ["Match exception rate", pct(k.match_exception_rate, 1), "invoices failing three-way match"],
+    ["On-time payment", pct(k.on_time_payment_rate, 1), `median ${days(k.median_invoice_to_pay_days, 0)} invoice → pay`],
+    ["Discount capture", pct(k.discount_capture_rate), `${fmtINR(d.missed_discounts_inr)} of 2/10 discounts missed`],
+  ];
+  $("#kpis").innerHTML = tiles.map(([l, v, c]) =>
+    `<div class="card kpi"><div class="label">${l}</div><div class="value">${v}</div><div class="ctx">${c}</div></div>`).join("");
+}
+
+// ---------- insights ----------
+function renderInsights(d) {
+  const items = [];
+  const b = d.bottlenecks[0];
+  if (b) items.push(`The biggest internal bottleneck is <b>${esc(b.source)} → ${esc(b.target)}</b>: a median wait of ${hrs(b.median_wait_hours)} across ${fmtInt(b.frequency)} hand-offs, or ${fmtInt(b.total_wait_days)} days of waiting in total.`);
+  const pl = d.plants.filter((p) => p.median_po_approval_wait_days != null);
+  if (pl.length > 1) {
+    const worst = pl[0], best = pl[pl.length - 1];
+    items.push(`PO approvals take <b>${days(worst.median_po_approval_wait_days)}</b> at ${esc(worst.plant)} vs ${days(best.median_po_approval_wait_days)} at ${esc(best.plant)}: a ${(worst.median_po_approval_wait_days / Math.max(best.median_po_approval_wait_days, 0.01)).toFixed(1)}× gap, which points to an approver-capacity issue rather than policy.`);
+  }
+  const top2 = d.defects.slice(0, 2);
+  if (top2.length && top2[0].total_cost_inr > 0)
+    items.push(`<b>${esc(top2[0].label)}</b> and <b>${esc(top2[1].label.toLowerCase())}</b> make up ${pct(top2[1].cumulative_share)} of the ${fmtINR(d.defects.reduce((a, x) => a + x.total_cost_inr, 0))} cost of poor quality, although ${esc(top2[0].label.toLowerCase())} happens in only ${fmtInt(top2[0].occurrences)} cases.`);
+  items.push(`Only <b>${pct(d.kpis.discount_capture_rate)}</b> of invoices on 2/10 terms are paid within 10 days, so <b>${fmtINR(d.missed_discounts_inr)}</b> of discounts are missed each year.`);
+  const pv = d.problem_vendors;
+  if (pv.length) items.push(`${pv.length} vendor${pv.length > 1 ? "s" : ""} (${pv.map((x) => esc(x.vendor)).join(", ")}) ${pv.length > 1 ? "have" : "has"} match-exception rates at least <b>2× the ${pct(d.kpis.match_exception_rate, 1)} average</b> and cause ${pct(pv.reduce((a, x) => a + x.share_of_exceptions, 0))} of all exceptions. That is a master-data problem, not an AP one.`);
+  const ooc = d.control.filter((c) => c.out_of_control && c.value > c.center).map((c) => c.week);
+  if (ooc.length) items.push(`Cycle time was <b>out of statistical control</b> in week${ooc.length > 1 ? "s" : ""} ${ooc.join(", ")}. This is special-cause variation to investigate, not common noise (weeks 40–43 line up with the ERP upgrade).`);
+  $("#insights").innerHTML = items.map((t, i) => `<li><span class="n">${i + 1}</span><span>${t}</span></li>`).join("");
+}
+
+// ---------- process map ----------
+const LANE = { L: 130, C: 430, R: 730 };
+const NODES = {
+  "▶ Start": ["C", 0], "Create Purchase Requisition": ["C", 1], "Reject Purchase Requisition": ["L", 2],
+  "Approve Purchase Requisition": ["C", 2], "Create Purchase Order": ["C", 3], "Approve Purchase Order": ["C", 4],
+  "Send Purchase Order": ["C", 5], "Change PO Price": ["L", 6], "Change PO Quantity": ["L", 7],
+  "Receive Goods": ["C", 8], "Receive Invoice": ["C", 9], "Three-Way Match OK": ["C", 10],
+  "Match Exception": ["R", 10], "Resolve Match Exception": ["R", 11], "Approve Invoice": ["C", 12],
+  "Pay Invoice": ["C", 13], "Reverse Payment": ["R", 14], "■ End": ["C", 15],
+};
+const SHORT = {
+  "Create Purchase Requisition": "PR", "Reject Purchase Requisition": "PR ✗", "Approve Purchase Requisition": "PR ✓",
+  "Create Purchase Order": "PO", "Approve Purchase Order": "PO ✓", "Send Purchase Order": "Send PO",
+  "Change PO Price": "Δ price", "Change PO Quantity": "Δ qty", "Receive Goods": "GR", "Receive Invoice": "Invoice",
+  "Three-Way Match OK": "Match ✓", "Match Exception": "Match ✗", "Resolve Match Exception": "Resolve",
+  "Approve Invoice": "Inv ✓", "Pay Invoice": "Pay", "Reverse Payment": "Reverse",
+};
+const DEVIATIONS = new Set(["Reject Purchase Requisition", "Change PO Price", "Change PO Quantity", "Match Exception", "Resolve Match Exception", "Reverse Payment"]);
+const WAIT_STEPS = [[12, "< 12 h"], [24, "12–24 h"], [72, "1–3 days"], [168, "3–7 days"], [Infinity, "> 7 days"]];
+const waitColor = (h) => h == null ? "var(--axis)" : `var(--seq-${WAIT_STEPS.findIndex(([t]) => h < t) + 1})`;
+const NW = 210, NH = 32, ROWH = 52, TOP = 18;
+const pos = (n) => { const [lane, row] = NODES[n]; return { x: LANE[lane], y: TOP + row * ROWH + NH / 2, lane, row }; };
+
+function renderMapLegend() {
+  $("#map-legend").innerHTML = "<span>Median wait:</span>" + WAIT_STEPS.map(([t, l], i) =>
+    `<span><span class="sw" style="background:var(--seq-${i + 1})"></span>${l}</span>`).join("") +
+    `<span><span class="sw" style="background:var(--axis)"></span>start / end</span>`;
+}
+
+function edgePath(a, b) {
+  const p = pos(a), q = pos(b);
+  if (q.row > p.row) {
+    if (p.lane === q.lane && q.row - p.row > 1) {
+      // skip-edge within a lane: arc out to the right of the nodes
+      const x1 = p.x + NW / 2, x2 = q.x + NW / 2, bulge = 26 + 9 * (q.row - p.row);
+      return `M${x1},${p.y} C${x1 + bulge},${p.y} ${x2 + bulge},${q.y} ${x2},${q.y}`;
+    }
+    const y1 = p.y + NH / 2, y2 = q.y - NH / 2, dy = Math.max((y2 - y1) / 2, 12);
+    return `M${p.x},${y1} C${p.x},${y1 + dy} ${q.x},${y2 - dy} ${q.x},${y2}`;
+  }
+  if (p.lane === q.lane || (p.lane !== "R" && q.lane !== "R")) {
+    // backward edge: loop on the left side
+    const x1 = p.x - NW / 2, x2 = q.x - NW / 2, bulge = 30 + 8 * (p.row - q.row);
+    const xl = Math.min(x1, x2) - bulge;
+    return `M${x1},${p.y} C${xl},${p.y} ${xl},${q.y} ${x2},${q.y}`;
+  }
+  const y1 = p.y - NH / 2, y2 = q.y + NH / 2;
+  return `M${p.x},${y1} C${p.x},${y1 - 40} ${q.x},${y2 + 40} ${q.x},${y2}`;
+}
+
+function renderMap(d) {
+  const W = 880, H = TOP + 16 * ROWH;
+  const s = svg(W, H);
+  const n = d.kpis.cases;
+  const defs = el("defs", {}, s);
+  WAIT_STEPS.concat([[null]]).forEach((_, i) => {
+    const m = el("marker", { id: `arr${i}`, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: "userSpaceOnUse", orient: "auto-start-reverse" }, defs);
+    el("path", { d: "M0,1 L9,5 L0,9 z", fill: i < WAIT_STEPS.length ? `var(--seq-${i + 1})` : "var(--axis)" }, m);
+  });
+  const maxF = Math.max(...d.edges.map((e) => e.frequency));
+  const actCount = Object.fromEntries(d.activities.map((a) => [a.activity, a]));
+  const onPath = new Set();
+  if (state.variant) {
+    const p = ["▶ Start", ...state.variant, "■ End"];
+    for (let i = 0; i < p.length - 1; i++) onPath.add(p[i] + "→" + p[i + 1]);
+  }
+  const edges = d.edges.filter((e) => NODES[e.source] && NODES[e.target] &&
+    (e.cases / n >= state.threshold || onPath.has(e.source + "→" + e.target)));
+  const gEdges = el("g", {}, s);
+  edges.sort((a, b) => a.frequency - b.frequency).forEach((e) => {
+    const dPath = edgePath(e.source, e.target);
+    const idx = e.median_wait_hours == null ? WAIT_STEPS.length : WAIT_STEPS.findIndex(([t]) => e.median_wait_hours < t);
+    const dim = state.variant && !onPath.has(e.source + "→" + e.target);
+    el("path", { d: dPath, fill: "none", stroke: waitColor(e.median_wait_hours),
+      "stroke-width": (1.2 + 6.5 * Math.sqrt(e.frequency / maxF)).toFixed(1), "stroke-linecap": "round",
+      "marker-end": `url(#arr${idx})`, opacity: dim ? 0.12 : 0.9 }, gEdges);
+    const hit = el("path", { d: dPath, class: "hit", "stroke-width": 14 }, gEdges);
+    bindTip(hit, () => `<b>${esc(e.source)} → ${esc(e.target)}</b><br>${fmtInt(e.frequency)} transitions · ${pct(e.cases / n, 1)} of cases` +
+      (e.median_wait_hours != null ? `<br>Median wait <b>${hrs(e.median_wait_hours)}</b>` : ""));
+  });
+  const gNodes = el("g", {}, s);
+  for (const name of Object.keys(NODES)) {
+    const p = pos(name);
+    const a = actCount[name];
+    const terminal = name.startsWith("▶") || name.startsWith("■");
+    if (!terminal && !a) continue;
+    const g = el("g", {}, gNodes);
+    const used = !state.variant || terminal || state.variant.includes(name);
+    if (terminal) {
+      el("rect", { x: p.x - 45, y: p.y - 13, width: 90, height: 26, rx: 13, fill: "var(--surface-2)", stroke: "var(--axis)" }, g);
+      text(g, p.x, p.y + 4, name, { "text-anchor": "middle", class: "ink" });
+    } else {
+      el("rect", { x: p.x - NW / 2, y: p.y - NH / 2, width: NW, height: NH, rx: 8, fill: "var(--surface-1)",
+        stroke: DEVIATIONS.has(name) ? "var(--series-2)" : "var(--axis)", "stroke-width": DEVIATIONS.has(name) ? 1.5 : 1, opacity: used ? 1 : 0.35 }, g);
+      text(g, p.x - NW / 2 + 10, p.y + 4, name, { class: "ink", "font-size": 11.5, opacity: used ? 1 : 0.35 });
+      text(g, p.x + NW / 2 - 8, p.y + 4, fmtInt(a.frequency), { "text-anchor": "end", class: "tick", opacity: used ? 1 : 0.35 });
+      bindTip(g, () => `<b>${esc(name)}</b><br>${fmtInt(a.frequency)} events in ${fmtInt(a.cases)} cases (${pct(a.cases / n, 1)})` +
+        (DEVIATIONS.has(name) ? `<br><span class="muted">Deviation from the reference model</span>` : ""));
+    }
+  }
+  $("#map").innerHTML = ""; $("#map").appendChild(s);
+}
+
+function renderVariants(d) {
+  $("#variants").innerHTML = d.variants.map((v, i) => {
+    const active = state.variant && state.variant.join("|") === v.path.join("|");
+    return `<div class="variant${active ? " active" : ""}" data-i="${i}" tabindex="0" role="button" aria-pressed="${active}">
+      <div class="row1"><b>#${i + 1}${v.happy_path ? ' <span class="tag">✓ happy path</span>' : ""}</b>
+      <span class="tick">${fmtInt(v.cases)} cases · ${pct(v.share, 1)} · median ${days(v.median_cycle_days)}</span></div>
+      <div class="bar"><span style="width:${(v.share / d.variants[0].share) * 100}%"></span></div>
+      <div class="chips">${v.path.map((a) => `<span class="chip${DEVIATIONS.has(a) ? " dev" : ""}" title="${esc(a)}">${SHORT[a] || esc(a)}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".variant").forEach((node) => {
+    const pick = () => {
+      const v = d.variants[+node.dataset.i].path;
+      state.variant = state.variant && state.variant.join("|") === v.join("|") ? null : v;
+      renderMap(d); renderVariants(d);
+    };
+    node.addEventListener("click", pick);
+    node.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+  });
+}
+
+// ---------- lean ----------
+function renderBottlenecks(d) {
+  hbars($("#bottlenecks"), d.bottlenecks.map((b) => ({
+    label: `${SHORT[b.source] || b.source} → ${SHORT[b.target] || b.target}`,
+    value: b.total_wait_days, valueText: fmtInt(b.total_wait_days) + " d",
+    extra: "median " + hrs(b.median_wait_hours),
+    tip: `<b>${esc(b.source)} → ${esc(b.target)}</b><br>${fmtInt(b.frequency)} hand-offs<br>Median wait ${hrs(b.median_wait_hours)}<br>Total ${fmtInt(b.total_wait_days)} days of waiting`,
+  })), { labelW: 160, extraW: 95 });
+}
+function renderPlants(d) {
+  const rows = d.plants.filter((p) => p.median_po_approval_wait_days != null);
+  const worst = rows.length ? rows[0].plant : null;
+  hbars($("#plants"), rows.map((p) => ({
+    label: p.plant, value: p.median_po_approval_wait_days, valueText: days(p.median_po_approval_wait_days),
+    extra: `${fmtInt(p.cases)} POs`, highlight: rows.length > 1 ? p.plant === worst : true,
+    tip: `<b>${esc(p.plant)}</b><br>Median PO approval wait ${days(p.median_po_approval_wait_days)}<br>Median cycle time ${days(p.median_cycle_days)}<br>Touchless ${pct(p.touchless_rate)} · exceptions ${pct(p.exception_rate, 1)}`,
+  })), { labelW: 110 });
+}
+function renderWaste(d) {
+  const rows = Object.entries(d.waste).map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+  const internal = new Set(["Waiting for approvals", "Rework & corrections"]);
+  hbars($("#waste"), rows.map((r) => ({
+    label: r.k, value: r.v, valueText: fmtInt(r.v) + " d", highlight: internal.has(r.k),
+    extra: internal.has(r.k) ? "internal" : "planned / external",
+    tip: `<b>${esc(r.k)}</b><br>${fmtInt(r.v)} waiting days across all cases`,
+  })), { labelW: 170, extraW: 120 });
+  $("#pce").innerHTML = `<b>Process cycle efficiency: ${pct(d.kpis.process_cycle_efficiency, 2)}</b>. Only this share of the requisition-to-ready-to-pay lead time is hands-on work; the rest is waiting. Blue bars are internal waste the business controls.`;
+}
+function renderControl(d) {
+  const pts = d.control;
+  const c = $("#control"); c.innerHTML = "";
+  if (pts.length < 2) { c.innerHTML = '<p class="note">Not enough weekly data for this selection.</p>'; return; }
+  const W = 600, H = 250, m = { l: 40, r: 50, t: 12, b: 28 };
+  const s = svg(W, H);
+  const xs = pts.map((p) => p.week), x0 = Math.min(...xs), x1 = Math.max(...xs);
+  const vals = pts.flatMap((p) => [p.value, p.ucl, p.lcl]);
+  const lo = Math.floor(Math.min(...vals) - 1), hi = Math.ceil(Math.max(...vals) + 1);
+  const X = (w) => m.l + ((w - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b);
+  if (x0 <= 40 && x1 >= 43) {
+    el("rect", { x: X(39.5), y: m.t, width: X(43.5) - X(39.5), height: H - m.t - m.b, fill: "var(--band)" }, s);
+    text(s, (X(39.5) + X(43.5)) / 2, m.t + 12, "ERP upgrade", { "text-anchor": "middle" });
+  }
+  const step = Math.max(1, Math.round((hi - lo) / 5));
+  for (let v = Math.ceil(lo); v <= hi; v += step) {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: "var(--grid)" }, s);
+    text(s, m.l - 6, Y(v) + 4, v, { "text-anchor": "end", class: "tick" });
+  }
+  for (let w = Math.ceil(x0 / 5) * 5; w <= x1; w += 5) text(s, X(w), H - 8, "wk " + w, { "text-anchor": "middle", class: "tick" });
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: "var(--axis)" }, s);
+  const p0 = pts[0];
+  [["ucl", "UCL"], ["center", "CL"], ["lcl", "LCL"]].forEach(([k, l]) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(p0[k]), y2: Y(p0[k]), stroke: "var(--text-secondary)", "stroke-width": 1, "stroke-dasharray": k === "center" ? "" : "5 4" }, s);
+    text(s, W - m.r + 6, Y(p0[k]) + 4, `${l} ${p0[k].toFixed(1)}`, {});
+  });
+  el("path", { d: pts.map((p, i) => `${i ? "L" : "M"}${X(p.week)},${Y(p.value)}`).join(""), fill: "none", stroke: "var(--series-1)", "stroke-width": 2, "stroke-linejoin": "round" }, s);
+  pts.filter((p) => p.out_of_control).forEach((p) => {
+    el("circle", { cx: X(p.week), cy: Y(p.value), r: 5, fill: "var(--critical)", stroke: "var(--surface-1)", "stroke-width": 2 }, s);
+  });
+  const cross = el("line", { y1: m.t, y2: H - m.b, stroke: "var(--axis)", opacity: 0 }, s);
+  const dot = el("circle", { r: 4, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2, opacity: 0 }, s);
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, s);
+  hit.addEventListener("mousemove", (e) => {
+    const r = s.getBoundingClientRect();
+    const wx = ((e.clientX - r.left) / r.width) * W;
+    const p = pts.reduce((a, b) => Math.abs(X(b.week) - wx) < Math.abs(X(a.week) - wx) ? b : a);
+    cross.setAttribute("x1", X(p.week)); cross.setAttribute("x2", X(p.week)); cross.setAttribute("opacity", 1);
+    dot.setAttribute("cx", X(p.week)); dot.setAttribute("cy", Y(p.value)); dot.setAttribute("opacity", 1);
+    showTip(e, `<b>Week ${p.week}</b><br>Median cycle time ${days(p.value)}` + (p.out_of_control ? `<br><span class="status"><i style="background:var(--critical)"></i>Out of control</span>` : ""));
+  });
+  hit.addEventListener("mouseleave", () => { hideTip(); cross.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+  c.appendChild(s);
+  $("#cc-legend").innerHTML = `<span><span class="sw" style="background:var(--series-1)"></span>Weekly median cycle time</span>
+    <span><span class="sw" style="background:var(--text-secondary);height:2px"></span>Centre line &amp; ±3σ limits</span>
+    <span class="status"><i style="background:var(--critical)"></i>Out of control (${pts.filter((p) => p.out_of_control).length} weeks)</span>`;
+}
+
+// ---------- six sigma ----------
+function renderPareto(d) {
+  hbars($("#pareto"), d.defects.map((x) => ({
+    label: x.label, value: x.total_cost_inr, valueText: fmtINR(x.total_cost_inr),
+    extra: "cum. " + pct(x.cumulative_share),
+    tip: `<b>${esc(x.label)}</b><br>${fmtInt(x.occurrences)} occurrences<br>Handling effort ${fmtINR(x.handling_cost_inr)}<br>Direct loss ${fmtINR(x.direct_cost_inr)}<br>Cumulative share ${pct(x.cumulative_share)}`,
+  })), { labelW: 230, extraW: 80 });
+}
+function renderVendors(d) {
+  hbars($("#vendors"), d.vendors.map((v) => ({
+    label: v.vendor, value: v.exceptions, valueText: fmtInt(v.exceptions),
+    extra: pct(v.exception_rate) + " of POs", highlight: v.exception_rate >= 2 * d.kpis.match_exception_rate,
+    tip: `<b>${esc(v.vendor)}</b><br>${fmtInt(v.exceptions)} exceptions on ${fmtInt(v.cases)} POs (${pct(v.exception_rate)})<br>Cumulative share ${pct(v.cumulative_share)}`,
+  })), { labelW: 200, extraW: 90 });
+}
+function renderConformance(d) {
+  const status = (f) => f >= 0.99 ? ["var(--good)", "Within tolerance"] : f >= 0.95 ? ["var(--warning)", "Watch"] : ["var(--critical)", "Breach"];
+  $("#conformance").innerHTML = `<table><thead><tr><th>Control</th><th class="num">Violations</th><th class="num">Fitness</th><th>Status</th></tr></thead><tbody>` +
+    d.conformance.map((r) => { const [c, l] = status(r.fitness);
+      return `<tr><td>${esc(r.rule)}</td><td class="num">${fmtInt(r.violations)}</td><td class="num">${pct(r.fitness, 1)}</td><td><span class="status"><i style="background:${c}"></i>${l}</span></td></tr>`; }).join("") +
+    `</tbody></table>`;
+}
+
+// ---------- business case ----------
+function renderBusinessCase(d) {
+  const o = d.opportunities;
+  const total = o.reduce((a, x) => a + x.annual_value_inr, 0);
+  $("#bc-lede").innerHTML = `Seven initiatives worth <b>${fmtINR(total)} a year</b> (${pct(total / d.kpis.spend_inr, 2)} of addressable spend). Values are annualised from one year of data; the assumptions are listed at the bottom of the page.`;
+
+  // matrix
+  const W = 680, H = 340, m = { l: 72, r: 20, t: 14, b: 40 };
+  const s = svg(W, H);
+  const vals = o.map((x) => Math.max(x.annual_value_inr, 1));
+  const lo = Math.floor(Math.log10(Math.min(...vals))), hi = Math.ceil(Math.log10(Math.max(...vals)));
+  const X = (e) => m.l + ((e - 0.5) / 5) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - (Math.log10(Math.max(v, 1)) - lo) / (hi - lo || 1)) * (H - m.t - m.b);
+  const med = [...o].sort((a, b) => a.annual_value_inr - b.annual_value_inr)[Math.floor(o.length / 2)].annual_value_inr;
+  for (let p = lo; p <= hi; p++) {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(10 ** p), y2: Y(10 ** p), stroke: "var(--grid)" }, s);
+    text(s, m.l - 6, Y(10 ** p) + 4, fmtINR(10 ** p), { "text-anchor": "end", class: "tick" });
+  }
+  for (let e = 1; e <= 5; e++) text(s, X(e), H - m.b + 16, e, { "text-anchor": "middle", class: "tick" });
+  text(s, (m.l + W - m.r) / 2, H - 4, "Effort (1 = days, 5 = multi-quarter)", { "text-anchor": "middle" });
+  el("line", { x1: X(2.5), x2: X(2.5), y1: m.t, y2: H - m.b, stroke: "var(--axis)", "stroke-dasharray": "4 4" }, s);
+  el("line", { x1: m.l, x2: W - m.r, y1: Y(med), y2: Y(med), stroke: "var(--axis)", "stroke-dasharray": "4 4" }, s);
+  [["Quick wins", m.l + 6, m.t + 12, "start"], ["Strategic bets", W - m.r - 6, m.t + 12, "end"],
+   ["Fill-ins", m.l + 6, H - m.b - 6, "start"], ["Plan later", W - m.r - 6, H - m.b - 6, "end"]]
+    .forEach(([l, x, y, a]) => text(s, x, y, l, { "text-anchor": a, "font-weight": 600 }));
+  // Label placement: right of each point, nudged apart vertically within an effort column.
+  const labelY = {};
+  [1, 2, 3, 4, 5].forEach((e) => {
+    const col = o.filter((x) => x.effort === e).map((x) => ({ x, y: Y(x.annual_value_inr) + 4 })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < col.length; i++) if (col[i].y - col[i - 1].y < 14) col[i].y = col[i - 1].y + 14;
+    col.forEach((c) => (labelY[c.x.initiative] = c.y));
+  });
+  o.forEach((x) => {
+    const cx = X(x.effort), cy = Y(x.annual_value_inr);
+    el("circle", { cx, cy, r: 6, fill: "var(--series-1)", stroke: "var(--surface-1)", "stroke-width": 2 }, s);
+    const right = x.effort < 5;
+    text(s, cx + (right ? 10 : -10), labelY[x.initiative], x.initiative, { "text-anchor": right ? "start" : "end", class: "ink" });
+    const hit = el("circle", { cx, cy, r: 14, fill: "transparent" }, s);
+    bindTip(hit, () => `<b>${esc(x.initiative)}</b><br>${fmtINR(x.annual_value_inr)} / year · effort ${x.effort}/5<br>${esc(x.quadrant)} · ${esc(x.wave)}<br><span class="muted">${esc(x.description)}</span>`);
+  });
+  $("#matrix").innerHTML = ""; $("#matrix").appendChild(s);
+
+  // roadmap
+  const waves = ["0-30 days", "31-60 days", "61-90 days"];
+  $("#roadmap").innerHTML = waves.map((w) => {
+    const items = o.filter((x) => x.wave === w);
+    return `<div class="wave"><h4>${w.replace("-", "–")}</h4><div class="total">${fmtINR(items.reduce((a, x) => a + x.annual_value_inr, 0))} / yr</div>
+      <ul>${items.map((x) => `<li>${esc(x.initiative)} <span class="total">(${fmtINR(x.annual_value_inr)})</span></li>`).join("")}</ul></div>`;
+  }).join("");
+
+  const dots = (e) => `<span class="dots" aria-label="effort ${e} of 5">${"●".repeat(e)}<span class="off">${"●".repeat(5 - e)}</span></span>`;
+  $("#opps").innerHTML = `<table><thead><tr><th>Initiative</th><th>What changes</th><th>Owner</th><th>Wave</th><th>Effort</th><th>Priority</th><th class="num">Annual value</th></tr></thead><tbody>` +
+    o.map((x) => `<tr><td><b>${esc(x.initiative)}</b></td><td>${esc(x.description)}</td><td>${esc(x.owner)}</td><td style="white-space:nowrap">${esc(x.wave.replace("-", "–"))}</td><td>${dots(x.effort)}</td><td><span class="tag">${esc(x.quadrant)}</span></td><td class="num">${fmtINR(x.annual_value_inr)}</td></tr>`).join("") +
+    `<tr><td colspan="6"><b>Total</b></td><td class="num"><b>${fmtINR(total)}</b></td></tr></tbody></table>`;
+}
+
+function renderFooter() {
+  const a = DATA.meta.assumptions;
+  $("#foot").innerHTML = `<p><b>Data.</b> Synthetic, reproducible event log (seed 42) for a fictional manufacturer, with realistic process problems built in so the analysis has signal to find. Same format as a real ERP extract (case id, activity, timestamp, plus attributes).</p>
+  <p><b>Assumptions.</b> Loaded staff cost ₹${fmtInt(a.hourly_cost_inr)}/hour · handling minutes per defect: ${Object.entries(a.handling_minutes).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ")} ·
+  late-payment interest ${pct(a.late_fee_per_month, 1)}/month · maverick price leakage ${pct(a.maverick_price_leakage)} · early-payment discount ${pct(a.early_payment_discount)}.
+  The value case applies capture rates of 60–80% and a 2-day approval SLA (see <code>p2p_excellence/value_case.py</code>).</p>
+  <p><b>Method.</b> Process discovery via the directly-follows graph and variant analysis · rule-based conformance checking · Lean waiting-time decomposition and process cycle efficiency · Six Sigma DPMO and sigma level (1.5σ shift) · I-MR control chart · Pareto analysis · value/effort prioritisation.</p>`;
+}
+
+// ---------- wiring ----------
+function render() {
+  const d = current();
+  renderKPIs(d); renderInsights(d); renderMap(d); renderVariants(d);
+  renderBottlenecks(d); renderPlants(d); renderControl(d); renderWaste(d);
+  renderPareto(d); renderVendors(d); renderConformance(d); renderBusinessCase(d);
+}
+function init() {
+  $("#meta").textContent = `${DATA.meta.company} · ${DATA.meta.period} · synthetic event log`;
+  const opts = (list) => [ALL, ...list].map((x) => `<option value="${esc(x)}">${x === ALL ? "All" : esc(x)}</option>`).join("");
+  $("#f-plant").innerHTML = opts(DATA.meta.plants);
+  $("#f-cat").innerHTML = opts(DATA.meta.categories);
+  $("#f-plant").addEventListener("change", (e) => { state.plant = e.target.value; state.variant = null; render(); });
+  $("#f-cat").addEventListener("change", (e) => { state.cat = e.target.value; state.variant = null; render(); });
+  $("#reset").addEventListener("click", () => { state.plant = state.cat = ALL; state.variant = null; $("#f-plant").value = $("#f-cat").value = ALL; render(); });
+  $("#thr").addEventListener("input", (e) => { state.threshold = +e.target.value / 100; $("#thr-val").textContent = e.target.value + "%"; renderMap(current()); });
+  renderMapLegend(); renderFooter(); render();
+}
+init();
+</script>
+</body>
+</html>

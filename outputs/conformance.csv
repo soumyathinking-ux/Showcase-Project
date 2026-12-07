@@ -1,0 +1,7 @@
+rule,violations,violation_rate,fitness
+PO raised before goods & invoice (no maverick buying),467,0.07783333333333334,0.9221666666666667
+High-value PO (>₹2.5L) approved,70,0.011666666666666667,0.9883333333333333
+PO price not edited after invoice receipt,187,0.031166666666666665,0.9688333333333333
+High-value invoice (>₹2L) approved,0,0.0,1.0
+Invoice paid exactly once,24,0.004,0.996
+Paid within agreed terms,500,0.08333333333333333,0.9166666666666666

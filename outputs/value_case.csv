@@ -1,0 +1,8 @@
+initiative,description,annual_value_inr,effort,owner,quadrant,wave
+Fast-track 2/10 discount invoices,Prioritise touchless invoices on discount terms in the daily payment run,14190803.200000001,2,Finance / AP,Quick win,0-30 days
+Duplicate-payment control,Pre-payment duplicate check (vendor + amount + invoice no.),3587900.0,1,Finance / AP,Quick win,0-30 days
+"Guided buying & 'No PO, No Pay'","Catalogues for MRO / IT, policy enforcement, buyer coaching",3447968.3,4,Procurement,Strategic bet,61-90 days
+Payment control tower,Due-date alerts and exception ageing dashboard for AP leads,986716.3929340277,2,Finance / AP,Quick win,0-30 days
+PO approval redesign,"Delegation of authority, 2-day SLA, mobile approvals (≈1.0 days saved per approved PO)",612553.1249999999,3,Operations,Plan later,31-60 days
+Fix high-exception vendors,Sync price master and contracts for the 4 vendors with ≥2× average exception rate; vendor scorecards,554198.99775,3,Procurement,Plan later,31-60 days
+RPA for PO changes & rework,Bot syncs ERP price changes and resubmits corrected requisitions,297405.0,2,GBS / Automation,Fill-in,0-30 days
