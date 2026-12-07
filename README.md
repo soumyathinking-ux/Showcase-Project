@@ -61,7 +61,9 @@ The full consulting write-up is in **[reports/executive_summary.md](reports/exec
 ## The dashboard
 
 [Open it live](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html), or open `docs/dashboard.html` in
-any browser: it's one offline file with no server. Every view can be filtered by **plant** and **spend category**.
+any browser: it's one offline file with no server. Filter every view by **plant** and **spend category** with the
+buttons (or click a plant's bar), hover any mark for details, click a process variant to trace it on the map, and
+build your own scenario in the simulator.
 
 ### 1 · Process discovery
 A directly-follows process map mined from the log, with edge thickness for frequency and colour for median wait,
@@ -80,8 +82,12 @@ Cost-of-poor-quality Pareto, vendor exception Pareto and rule-based conformance 
 
 ![Six Sigma analysis](docs/img/six-sigma.png)
 
-### 4 · Business case and roadmap
-Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiative list with owners.
+### 4 · Business case, what-if simulator and roadmap
+A **what-if simulator**: drag a lever (discount capture, vendor fixes, maverick reduction, approval SLA,
+automation, staff cost) or pick a Conservative / Base / Ambitious preset. The value case, prioritisation matrix,
+90-day roadmap and the before → after sigma level all recalculate live for the plant and category in view.
+The simulator uses the same formula as `value_case.py` (a test keeps them in step), and the URL keeps the
+filters and scenario, so any view can be shared as a link.
 
 ![Business case](docs/img/business-case.png)
 
@@ -106,7 +112,7 @@ Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiati
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py            # analysis → outputs/, website in docs/, reports/executive_summary.md
-pytest -q                         # 21 tests
+pytest -q                         # 22 tests
 ```
 
 **Use your own data:** any event log with `case_id, activity, timestamp` (plus `plant, category, vendor,

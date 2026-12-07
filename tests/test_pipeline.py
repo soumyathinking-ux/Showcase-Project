@@ -221,3 +221,19 @@ def test_build_site(synthetic, tmp_path):
             assert link in text, (page.name, link)
     home = (tmp_path / "index.html").read_text(encoding="utf-8")
     assert "og:image" in home and "What the data shows" in home
+
+
+def test_lever_bases_reproduce_value_case(synthetic):
+    """The dashboard simulator uses lever bases + capture rates; at defaults it must equal the value case."""
+    from p2p_excellence.value_case import APPROVAL_SLA_DAYS, lever_bases, lever_value
+    log, c = synthetic
+    levers = lever_bases(c, log)
+    o = opportunities(c, log).set_index("initiative")["annual_value_inr"]
+    for lv in levers:
+        assert lever_value(lv) == pytest.approx(o[lv["initiative"]])
+    approval = next(lv for lv in levers if lv["key"] == "approval")
+    mins = [approval["sla"][str(d)]["minutes"] for d in (1, 2, 3, 4, 5)]
+    assert mins == sorted(mins, reverse=True)  # a tighter SLA removes more chasing effort
+    assert approval["minutes"] == approval["sla"][str(APPROVAL_SLA_DAYS)]["minutes"]
+    payload_levers = build_payload(log)["slices"]["All|All"]["levers"]
+    assert [lv["key"] for lv in payload_levers] == [lv["key"] for lv in levers]

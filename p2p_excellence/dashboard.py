@@ -15,7 +15,7 @@ import pandas as pd
 
 from . import lean_six_sigma as lss
 from . import mining
-from .value_case import opportunities
+from .value_case import lever_bases
 
 TEMPLATE = Path(__file__).parent / "templates" / "dashboard.html"
 ALL = "All"
@@ -57,7 +57,7 @@ def slice_payload(log: pd.DataFrame, cases: pd.DataFrame) -> dict:
         "plants": _records(lss.plant_comparison(cases, log)),
         "waste": _clean(lss.lean_waste(dfg)),
         "missed_discounts_inr": _clean(lss.missed_discounts(cases)),
-        "opportunities": _records(opportunities(cases, log)),
+        "levers": _clean(lever_bases(cases, log)),
     }
 
 
