@@ -5,7 +5,7 @@
 ### 🔗 [View the live case study →](https://soumyathinking-ux.github.io/Showcase-Project/)
 [Case study](https://soumyathinking-ux.github.io/Showcase-Project/) · [Interactive dashboard](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html) · [Executive summary](https://soumyathinking-ux.github.io/Showcase-Project/report.html)
 
-**Author:** Soumyadeep Sarkar · [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/) · Idea and design by me, code written with [Claude Code](https://claude.com/claude-code)
+**Author:** Soumyadeep Sarkar · [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6) · Idea and design by me, code written with [Claude Code](https://claude.com/claude-code)
 
 This project re-creates the kind of diagnostic a Process Excellence team runs in the first weeks of a P2P
 transformation:
@@ -179,7 +179,7 @@ This is how I like to work: turn an idea into a clear specification, then steer 
 
 ## Author
 
-**Soumyadeep Sarkar**: [Connect on LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/)
+**Soumyadeep Sarkar**: [Connect on LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6)
 
 Built as a showcase of process excellence work: process mining, Lean Six Sigma and turning analysis into a costed
 improvement roadmap.
