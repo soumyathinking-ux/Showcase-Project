@@ -2,6 +2,9 @@
 
 **Process mining + Lean Six Sigma + a value case, end to end, on a year of Procure-to-Pay data.**
 
+### 🔗 [View the live case study →](https://soumyathinking-ux.github.io/Showcase-Project/)
+[Case study](https://soumyathinking-ux.github.io/Showcase-Project/) · [Interactive dashboard](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html) · [Executive summary](https://soumyathinking-ux.github.io/Showcase-Project/report.html)
+
 This project re-creates the kind of diagnostic a Process Excellence team runs in the first weeks of a P2P
 transformation:
 1. Mine the event log to see how the process *really* runs.
@@ -15,8 +18,8 @@ transformation:
 |---|---|
 | **Client (fictional)** | Kestrel Components Pvt. Ltd.: Indian manufacturer, 5 plants, 5 spend categories |
 | **Scope** | 6,000 purchase orders · 55,000 events · ₹254 Cr spend · Jan–Dec 2025 |
-| **Deliverables** | [Interactive dashboard](docs/index.html) · [Executive summary](reports/executive_summary.md) · [Analysis tables](outputs/) |
-| **Stack** | Python (pandas, numpy) · self-contained HTML/SVG dashboard (no external libraries) · pytest · GitHub Actions |
+| **Deliverables** | [Case-study website](https://soumyathinking-ux.github.io/Showcase-Project/) · [Interactive dashboard](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html) · [Executive summary](reports/executive_summary.md) · [Analysis tables](outputs/) |
+| **Stack** | Python (pandas, numpy) · static website and HTML/SVG dashboard (no JS libraries) · pytest · GitHub Actions · GitHub Pages |
 
 ---
 
@@ -57,8 +60,8 @@ The full consulting write-up is in **[reports/executive_summary.md](reports/exec
 
 ## The dashboard
 
-Open [`docs/index.html`](docs/index.html) in any browser. It's one offline file with no server. Every view can be
-filtered by **plant** and **spend category**.
+[Open it live](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html), or open `docs/dashboard.html` in
+any browser: it's one offline file with no server. Every view can be filtered by **plant** and **spend category**.
 
 ### 1 · Process discovery
 A directly-follows process map mined from the log, with edge thickness for frequency and colour for median wait,
@@ -102,8 +105,8 @@ Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiati
 
 ```bash
 pip install -r requirements.txt
-python run_pipeline.py            # analysis → outputs/, docs/index.html, reports/executive_summary.md
-pytest -q                         # 19 tests
+python run_pipeline.py            # analysis → outputs/, website in docs/, reports/executive_summary.md
+pytest -q                         # 21 tests
 ```
 
 **Use your own data:** any event log with `case_id, activity, timestamp` (plus `plant, category, vendor,
@@ -119,7 +122,7 @@ python run_pipeline.py --log path/to/your_event_log.csv
 ## Project structure
 
 ```
-├── run_pipeline.py                 # one command: data → analysis → dashboard → report
+├── run_pipeline.py                 # one command: data → analysis → website → report
 ├── p2p_excellence/
 │   ├── generate.py                 # synthetic P2P event-log generator (seeded, reproducible)
 │   ├── mining.py                   # case table, variants, process map, bottlenecks, conformance
@@ -127,9 +130,10 @@ python run_pipeline.py --log path/to/your_event_log.csv
 │   ├── value_case.py               # opportunity sizing, prioritisation, roadmap waves
 │   ├── report.py                   # executive summary (Markdown)
 │   ├── dashboard.py                # pre-computes every filter combination → JSON
-│   └── templates/dashboard.html    # self-contained interactive dashboard (vanilla JS + SVG)
+│   ├── site.py                     # builds the case-study website (home, dashboard, report)
+│   └── templates/                  # site and dashboard templates (vanilla HTML/CSS/JS + SVG)
 ├── data/p2p_event_log.csv.gz       # 55k-event synthetic log
-├── docs/index.html                 # generated dashboard (GitHub Pages-ready)
+├── docs/                           # generated website, served by GitHub Pages
 ├── reports/executive_summary.md    # generated consulting write-up
 ├── outputs/*.csv                   # generated analysis tables
 └── tests/                          # unit tests + "does the diagnostic find the planted problems" tests

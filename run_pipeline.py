@@ -15,9 +15,9 @@ import pandas as pd
 
 from p2p_excellence import lean_six_sigma as lss
 from p2p_excellence import mining
-from p2p_excellence.dashboard import build_payload, render
 from p2p_excellence.generate import generate_event_log
 from p2p_excellence.report import write_report
+from p2p_excellence.site import build_site
 from p2p_excellence.value_case import opportunities
 
 ROOT = Path(__file__).parent
@@ -58,8 +58,8 @@ def main() -> None:
         df.to_csv(out / name, index=False)
     print(f"Wrote {len(tables)} analysis tables → {out}/")
 
-    dash = render(build_payload(log), ROOT / "docs" / "index.html")
-    print(f"Wrote interactive dashboard → {dash}")
+    for page in build_site(log, ROOT / "docs"):
+        print(f"Wrote site page → {page}")
     rep = write_report(log, ROOT / "reports" / "executive_summary.md")
     print(f"Wrote executive summary → {rep}")
 
