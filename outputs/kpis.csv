@@ -1,0 +1,2 @@
+cases,spend_inr,median_cycle_days,p90_cycle_days,median_invoice_to_pay_days,touchless_rate,first_pass_yield,happy_path_rate,on_time_payment_rate,discount_capture_rate,match_exception_rate,maverick_rate,defects,opportunities_per_case,dpmo,sigma_level,process_cycle_efficiency
+6000,2540781600.0,15.102083333333333,26.757638888888888,40.63263888888889,0.30916666666666665,0.6185,0.2723333333333333,0.9166666666666666,0.376599634369287,0.12683333333333333,0.07783333333333334,3153,6,87583.33333333333,2.8557878862618398,0.004687048108510221

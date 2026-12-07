@@ -1,1 +1,155 @@
-# Showcase-Project
+# Procure-to-Pay Process Excellence Diagnostic
+
+**Process mining + Lean Six Sigma + a value case, end to end, on a year of Procure-to-Pay data.**
+
+This project re-creates the kind of diagnostic a Process Excellence team runs in the first weeks of a P2P
+transformation:
+1. Mine the event log to see how the process *really* runs.
+2. Measure waste and defects with Lean Six Sigma.
+3. Find the root causes.
+4. Turn the findings into a prioritised, costed improvement roadmap.
+
+![Dashboard overview](docs/img/overview.png)
+
+| | |
+|---|---|
+| **Client (fictional)** | Kestrel Components Pvt. Ltd.: Indian manufacturer, 5 plants, 5 spend categories |
+| **Scope** | 6,000 purchase orders · 55,000 events · ₹254 Cr spend · Jan–Dec 2025 |
+| **Deliverables** | [Interactive dashboard](docs/index.html) · [Executive summary](reports/executive_summary.md) · [Analysis tables](outputs/) |
+| **Stack** | Python (pandas, numpy) · self-contained HTML/SVG dashboard (no external libraries) · pytest · GitHub Actions |
+
+---
+
+## The answer first
+
+P2P at Kestrel works, but it is **slow, manual and leaking cash**:
+
+| KPI | Baseline | Indicative target |
+|---|---|---|
+| Touchless rate | **31%** | > 60% |
+| First-pass yield | **62%** | > 85% |
+| Sigma level | **2.86σ** (87,583 DPMO) | 4σ+ |
+| Median cycle time (requisition → ready to pay) | **15.1 days** | < 10 days |
+| 2/10 early-payment discount capture | **38%** | > 90% |
+| Three-way-match exception rate | **12.7%** | < 5% |
+
+**Seven initiatives worth ₹2.37 Cr a year** were identified. The 0–30-day quick wins deliver ₹1.91 Cr of that.
+
+### What the data shows
+
+1. **The process has many versions.** Only 27% of cases follow the designed happy path.
+2. **Approvals are the main internal bottleneck.** PO approval takes **3.5 days at Pune vs 0.8 days at Gurugram**
+   (4.4×), which points to approver capacity rather than policy.
+3. **Cash is left on the table.** ₹1.77 Cr of 2/10 discounts are missed each year because invoices on discount terms
+   are paid on the normal payment run.
+4. **Most of the cost of poor quality comes from two defects.** Maverick buying and duplicate payments make up 76% of
+   the ₹1.13 Cr cost of poor quality.
+5. **Four vendors drive a disproportionate share of rework.** Their match-exception rates are 2.6–4.1× the average,
+   which points to price-master hygiene, not AP performance.
+6. **Control gaps.** 70 high-value POs bypassed approval, and 187 PO prices were edited *after* the invoice
+   arrived (a fraud-risk pattern).
+7. **Special-cause variation.** The control chart flags weeks 40–43 (an ERP upgrade) as out of control, which is a
+   change-management lesson for rolling out the fixes.
+
+The full consulting write-up is in **[reports/executive_summary.md](reports/executive_summary.md)**.
+
+---
+
+## The dashboard
+
+Open [`docs/index.html`](docs/index.html) in any browser. It's one offline file with no server. Every view can be
+filtered by **plant** and **spend category**.
+
+### 1 · Process discovery
+A directly-follows process map mined from the log, with edge thickness for frequency and colour for median wait,
+plus a variant explorer. Click a variant to trace it on the map.
+
+![Process discovery](docs/img/process-discovery.png)
+
+### 2 · Lean: where time is lost
+Internal bottlenecks ranked by total waiting time, PO approval wait by plant, an I-MR control chart on weekly cycle
+time, and waiting time split into Lean waste categories with process cycle efficiency.
+
+![Lean analysis](docs/img/lean.png)
+
+### 3 · Six Sigma: quality and compliance
+Cost-of-poor-quality Pareto, vendor exception Pareto and rule-based conformance checking against P2P controls.
+
+![Six Sigma analysis](docs/img/six-sigma.png)
+
+### 4 · Business case and roadmap
+Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiative list with owners.
+
+![Business case](docs/img/business-case.png)
+
+---
+
+## Methods used
+
+| Area | Technique | Where |
+|---|---|---|
+| Process mining | Event-log preparation, directly-follows graph, variant analysis, conformance checking | `p2p_excellence/mining.py` |
+| Lean | Waiting-time / bottleneck analysis, waste categorisation, process cycle efficiency (touch time ÷ lead time) | `mining.py`, `lean_six_sigma.py` |
+| Six Sigma | Defect opportunities, DPMO, sigma level (1.5σ shift), first-pass yield, Pareto analysis | `lean_six_sigma.py` |
+| Statistical process control | Individuals / moving-range (I-MR) control chart with ±3σ limits | `lean_six_sigma.py` |
+| Root cause | Plant, vendor and category comparisons that separate capacity, master-data and policy causes | `lean_six_sigma.py` |
+| Value case | Cost of poor quality, opportunity sizing, value/effort prioritisation, roadmap waves | `value_case.py` |
+| Storytelling | Answer-first executive summary, KPI baseline vs. target, governance and control plan | `report.py` |
+
+---
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python run_pipeline.py            # analysis → outputs/, docs/index.html, reports/executive_summary.md
+pytest -q                         # 19 tests
+```
+
+**Use your own data:** any event log with `case_id, activity, timestamp` (plus `plant, category, vendor,
+po_value_inr, payment_terms`) works, for example an SAP or Oracle P2P extract or a Celonis or Signavio export:
+
+```bash
+python run_pipeline.py --log path/to/your_event_log.csv
+```
+
+**Change the assumptions:** costs and rates are in one place, `ASSUMPTIONS` in
+[`p2p_excellence/lean_six_sigma.py`](p2p_excellence/lean_six_sigma.py). Re-run the pipeline to update the whole case.
+
+## Project structure
+
+```
+├── run_pipeline.py                 # one command: data → analysis → dashboard → report
+├── p2p_excellence/
+│   ├── generate.py                 # synthetic P2P event-log generator (seeded, reproducible)
+│   ├── mining.py                   # case table, variants, process map, bottlenecks, conformance
+│   ├── lean_six_sigma.py           # KPIs, DPMO/sigma, Pareto, control chart, plant/vendor analysis
+│   ├── value_case.py               # opportunity sizing, prioritisation, roadmap waves
+│   ├── report.py                   # executive summary (Markdown)
+│   ├── dashboard.py                # pre-computes every filter combination → JSON
+│   └── templates/dashboard.html    # self-contained interactive dashboard (vanilla JS + SVG)
+├── data/p2p_event_log.csv.gz       # 55k-event synthetic log
+├── docs/index.html                 # generated dashboard (GitHub Pages-ready)
+├── reports/executive_summary.md    # generated consulting write-up
+├── outputs/*.csv                   # generated analysis tables
+└── tests/                          # unit tests + "does the diagnostic find the planted problems" tests
+```
+
+## About the data
+
+The event log is **synthetic** and generated by [`generate.py`](p2p_excellence/generate.py) with a fixed seed, so
+every number above can be reproduced. Realistic P2P problems are built in: an approval bottleneck at one plant,
+maverick buying concentrated in MRO and IT, vendors with poor price-master data, PO changes after sending,
+payment-run slippage, duplicate payments, approval bypasses and an ERP-upgrade disruption. The tests check that the
+diagnostic **finds these problems without being told where they are**, which is how you validate an analytics
+method before using it on client data.
+
+Cost assumptions (loaded staff cost, handling minutes per defect, late-payment interest, maverick price leakage) are
+illustrative and listed on the dashboard and in the code.
+
+## Next steps (how this would scale on a real engagement)
+
+- Connect to an ERP extract (SAP tables EBAN/EKKO/EKPO/EKBE/RBKP/BSAK, or the equivalent) and refresh monthly,
+  turning the one-off study into a P2P control tower.
+- Add root-cause ML (e.g. a decision tree on exception drivers) and a simulation of the to-be process.
+- Track the improvement wave with before/after control charts and a benefits-realisation tracker.
