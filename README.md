@@ -5,6 +5,8 @@
 ### 🔗 [View the live case study →](https://soumyathinking-ux.github.io/Showcase-Project/)
 [Case study](https://soumyathinking-ux.github.io/Showcase-Project/) · [Interactive dashboard](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html) · [Executive summary](https://soumyathinking-ux.github.io/Showcase-Project/report.html)
 
+**Author:** Soumyadeep Sarkar · [LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/)
+
 This project re-creates the kind of diagnostic a Process Excellence team runs in the first weeks of a P2P
 transformation:
 1. Mine the event log to see how the process *really* runs.
@@ -61,7 +63,9 @@ The full consulting write-up is in **[reports/executive_summary.md](reports/exec
 ## The dashboard
 
 [Open it live](https://soumyathinking-ux.github.io/Showcase-Project/dashboard.html), or open `docs/dashboard.html` in
-any browser: it's one offline file with no server. Every view can be filtered by **plant** and **spend category**.
+any browser: it's one offline file with no server. Filter every view by **plant** and **spend category** with the
+buttons (or click a plant's bar), hover any mark for details, click a process variant to trace it on the map, and
+build your own scenario in the simulator.
 
 ### 1 · Process discovery
 A directly-follows process map mined from the log, with edge thickness for frequency and colour for median wait,
@@ -80,8 +84,12 @@ Cost-of-poor-quality Pareto, vendor exception Pareto and rule-based conformance 
 
 ![Six Sigma analysis](docs/img/six-sigma.png)
 
-### 4 · Business case and roadmap
-Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiative list with owners.
+### 4 · Business case, what-if simulator and roadmap
+A **what-if simulator**: drag a lever (discount capture, vendor fixes, maverick reduction, approval SLA,
+automation, staff cost) or pick a Conservative / Base / Ambitious preset. The value case, prioritisation matrix,
+90-day roadmap and the before → after sigma level all recalculate live for the plant and category in view.
+The simulator uses the same formula as `value_case.py` (a test keeps them in step), and the URL keeps the
+filters and scenario, so any view can be shared as a link.
 
 ![Business case](docs/img/business-case.png)
 
@@ -106,7 +114,7 @@ Value/effort prioritisation matrix, a 30/60/90-day roadmap and a costed initiati
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py            # analysis → outputs/, website in docs/, reports/executive_summary.md
-pytest -q                         # 21 tests
+pytest -q                         # 22 tests
 ```
 
 **Use your own data:** any event log with `case_id, activity, timestamp` (plus `plant, category, vendor,
@@ -157,3 +165,10 @@ illustrative and listed on the dashboard and in the code.
   turning the one-off study into a P2P control tower.
 - Add root-cause ML (e.g. a decision tree on exception drivers) and a simulation of the to-be process.
 - Track the improvement wave with before/after control charts and a benefits-realisation tracker.
+
+## Author
+
+**Soumyadeep Sarkar**: [Connect on LinkedIn](https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/)
+
+Built as a showcase of process excellence work: process mining, Lean Six Sigma and turning analysis into a costed
+improvement roadmap.

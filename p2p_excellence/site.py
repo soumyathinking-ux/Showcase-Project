@@ -25,6 +25,8 @@ from .value_case import opportunities
 
 TEMPLATES = Path(__file__).parent / "templates"
 REPO_URL = "https://github.com/soumyathinking-ux/Showcase-Project"
+LINKEDIN_URL = "https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/"
+AUTHOR = "Soumyadeep Sarkar"
 SITE_URL = "https://soumyathinking-ux.github.io/Showcase-Project/"
 
 
@@ -191,6 +193,8 @@ def landing_values(log: pd.DataFrame) -> dict[str, str]:
         "ROADMAP": roadmap_rows,
         "LINE_DATA": json.dumps(line, ensure_ascii=False).replace("</", "<\\/"),
         "REPO_URL": REPO_URL,
+        "LINKEDIN_URL": LINKEDIN_URL,
+        "AUTHOR": AUTHOR,
         "SITE_URL": SITE_URL,
     }
 
@@ -257,7 +261,7 @@ def build_site(log: pd.DataFrame, docs: Path) -> list[Path]:
     report_body = markdown_to_html(build_report(log))
     report = docs / "report.html"
     report.write_text(_fill((TEMPLATES / "report.html").read_text(encoding="utf-8"),
-                            {"BODY": report_body, "REPO_URL": REPO_URL, "SITE_URL": SITE_URL}), encoding="utf-8")
+                            {"BODY": report_body, "REPO_URL": REPO_URL, "SITE_URL": SITE_URL, "LINKEDIN_URL": LINKEDIN_URL, "AUTHOR": AUTHOR}), encoding="utf-8")
 
     dash = render(build_payload(log), docs / "dashboard.html")
     (docs / "site.css").write_text((TEMPLATES / "site.css").read_text(encoding="utf-8"), encoding="utf-8")

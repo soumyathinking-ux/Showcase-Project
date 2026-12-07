@@ -85,8 +85,41 @@ header.top {
 .top .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
 h1 { font-size: 20px; margin: 0; letter-spacing: -0.01em; }
 .sub { color: var(--text-secondary); font-size: 13px; }
-.filters { display: flex; gap: 12px; align-items: end; flex-wrap: wrap; }
-.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--text-secondary); gap: 4px; }
+.filters { display: flex; gap: 8px 22px; align-items: center; flex-wrap: wrap; width: 100%; }
+.seg { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.seg-l { font-size: 12px; color: var(--text-secondary); min-width: 58px; }
+.seg-b { display: flex; flex-wrap: wrap; gap: 4px; }
+.seg-b button { min-width: 0; padding: 5px 12px; border-radius: 999px; font-size: 13px; min-height: 32px; }
+.seg-b button[aria-pressed="true"] { background: var(--text-primary); color: var(--surface-1); border-color: var(--text-primary); }
+.hint { font-size: 12px; color: var(--text-secondary); }
+.hint a { color: var(--series-1); }
+@media (max-width: 800px) { header.top { position: static; } }
+.sim { border: 2px solid var(--series-1); }
+.sim-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: start; }
+.presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.presets button[aria-pressed="true"] { background: var(--series-1); color: #fff; border-color: var(--series-1); }
+.sim-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 20px 32px; margin-top: 12px; }
+@media (max-width: 1000px) { .sim-grid { grid-template-columns: 1fr; } }
+.lever { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 64px minmax(0, 1fr); gap: 4px 14px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--grid); }
+.lever:last-child { border-bottom: 0; }
+.lever .nm { font-size: 13px; font-weight: 600; }
+.lever .nm small { display: block; font-weight: 400; color: var(--text-secondary); font-size: 12px; }
+.lever input[type=range] { width: 100%; min-height: 28px; }
+.lever .pv { font-size: 13px; font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; }
+.lever .vb { display: flex; align-items: center; gap: 8px; font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lever .vb i { display: block; height: 10px; background: var(--series-1); border-radius: 0 4px 4px 0; min-width: 1px; }
+@media (max-width: 640px) { .lever { grid-template-columns: minmax(0, 1fr) 56px; } .lever .nm { grid-column: 1 / -1; } .lever .vb { grid-column: 1 / -1; } }
+.sim-out { background: var(--surface-2); border-radius: 10px; padding: 16px 18px; align-self: start; }
+.sim-out .tot { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
+.sim-out .tot span { font-size: 14px; font-weight: 400; color: var(--text-secondary); }
+.sim-out .dl { font-size: 13px; margin: 2px 0 12px; color: var(--text-secondary); }
+.sim-out .dl b { color: var(--text-primary); }
+.ba { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 13px; border-top: 1px solid var(--axis); padding-top: 10px; }
+.ba b { font-variant-numeric: tabular-nums; text-align: right; }
+.clickable { cursor: pointer; }
+#opps, #conformance { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+#opps table { min-width: 760px; }
+#conformance table { min-width: 520px; }
 select, button {
   font: inherit; color: var(--text-primary); background: var(--surface-1);
   border: 1px solid var(--axis); border-radius: 8px; padding: 6px 10px; min-width: 150px;
@@ -158,7 +191,7 @@ footer code { font-size: 11px; }
 <nav class="site" aria-label="Site">
   <div class="wrap">
     <a class="brand" href="./"><i aria-hidden="true"></i>P2P Process Excellence</a>
-    <div><a href="./">Case study</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="report.html">Report</a><a href="https://github.com/soumyathinking-ux/Showcase-Project">Code ↗</a></div>
+    <div><a href="./">Case study</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="report.html">Report</a><a href="https://github.com/soumyathinking-ux/Showcase-Project">Code ↗</a><a href="https://www.linkedin.com/in/soumyadeep-sarkar-b6a784b6/">LinkedIn ↗</a></div>
   </div>
 </nav>
 <header class="top">
@@ -167,10 +200,11 @@ footer code { font-size: 11px; }
       <h1>Procure-to-Pay Process Excellence Diagnostic</h1>
       <div class="sub" id="meta"></div>
     </div>
+    <div class="hint">Filter with the buttons, click chart bars and variants, or <a href="#sim">build your own scenario ↓</a></div>
     <div class="filters">
-      <label>Plant <select id="f-plant"></select></label>
-      <label>Spend category <select id="f-cat"></select></label>
-      <button id="reset" type="button">Reset</button>
+      <div class="seg" role="group" aria-label="Plant"><span class="seg-l">Plant</span><div class="seg-b" id="f-plant"></div></div>
+      <div class="seg" role="group" aria-label="Spend category"><span class="seg-l">Category</span><div class="seg-b" id="f-cat"></div></div>
+      <button id="reset" type="button">Reset all</button>
     </div>
   </div>
 </header>
@@ -220,7 +254,7 @@ footer code { font-size: 11px; }
       </div>
       <div class="card">
         <h3>PO approval wait by plant</h3>
-        <p class="note">Median days from PO creation to approval (POs above ₹2.5 lakh).</p>
+        <p class="note">Median days from PO creation to approval (POs above ₹2.5 lakh). <b>Click a plant</b> to filter the whole dashboard.</p>
         <div id="plants"></div>
       </div>
     </div>
@@ -265,7 +299,21 @@ footer code { font-size: 11px; }
   <section>
     <h2>4 · Business case &amp; roadmap</h2>
     <p class="lede" id="bc-lede"></p>
-    <div class="grid g-2">
+    <div class="card sim" id="sim">
+      <div class="sim-head">
+        <div><h3>What-if simulator</h3><p class="note">Move a lever to change how much of each problem the initiative removes. The value case, matrix, roadmap and sigma projection all recalculate for the plant and category in view.</p></div>
+        <div class="presets" role="group" aria-label="Scenario presets">
+          <button type="button" data-p="conservative">Conservative</button>
+          <button type="button" data-p="base">Base case</button>
+          <button type="button" data-p="ambitious">Ambitious</button>
+        </div>
+      </div>
+      <div class="sim-grid">
+        <div id="levers"></div>
+        <div class="sim-out" id="sim-out" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="grid g-2" style="margin-top:16px">
       <div class="card">
         <h3>Prioritisation matrix: value vs. effort</h3>
         <p class="note">Annual value on a log scale. Quadrants split at the median value and at effort 2.5.</p>
@@ -361,12 +409,33 @@ function hbars(container, rows, { width = 600, labelW = 230, rowH = 30, barH = 1
     if (r.extra) text(g, width, y + barH / 2 + 4, r.extra, { "text-anchor": "end", class: "tick" });
     const hit = el("rect", { x: 0, y: i * rowH, width, height: rowH, fill: "transparent" }, g);
     if (r.tip) bindTip(hit, () => r.tip);
+    if (r.onClick) {
+      hit.setAttribute("class", "clickable"); hit.setAttribute("tabindex", "0"); hit.setAttribute("role", "button");
+      hit.setAttribute("aria-label", r.ariaLabel || r.label);
+      hit.addEventListener("click", () => { hideTip(); r.onClick(); });
+      hit.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.onClick(); } });
+    }
   });
   container.appendChild(s);
 }
 
 // ---------- state ----------
-const state = { plant: ALL, cat: ALL, threshold: 0.02, variant: null };
+const PRESETS = {
+  conservative: { discount: 50, vendor: 40, maverick: 40, approval: 3, rpa: 40, duplicate: 80, late: 50, hourly: 900 },
+  base: { discount: 80, vendor: 60, maverick: 70, approval: 2, rpa: 60, duplicate: 100, late: 70, hourly: 900 },
+  ambitious: { discount: 95, vendor: 80, maverick: 85, approval: 1, rpa: 80, duplicate: 100, late: 90, hourly: 900 },
+};
+const SC_KEYS = ["discount", "vendor", "maverick", "approval", "rpa", "duplicate", "late", "hourly"];
+const LEVER_UI = {
+  discount: { label: "Discount invoices paid within 10 days", unit: "%" },
+  vendor: { label: "Exceptions removed at problem vendors", unit: "%" },
+  maverick: { label: "Maverick buying eliminated", unit: "%" },
+  approval: { label: "PO approval SLA", unit: "days", min: 1, max: 5, step: 1 },
+  rpa: { label: "Rework effort automated", unit: "%" },
+  duplicate: { label: "Duplicate payments prevented", unit: "%" },
+  late: { label: "Late payments prevented", unit: "%" },
+};
+const state = { plant: ALL, cat: ALL, threshold: 0.02, variant: null, sc: { ...PRESETS.base } };
 const current = () => DATA.slices[`${state.plant}|${state.cat}`];
 
 // ---------- KPIs ----------
@@ -546,6 +615,8 @@ function renderPlants(d) {
   hbars($("#plants"), rows.map((p) => ({
     label: p.plant, value: p.median_po_approval_wait_days, valueText: days(p.median_po_approval_wait_days),
     extra: `${fmtInt(p.cases)} POs`, highlight: rows.length > 1 ? p.plant === worst : true,
+    onClick: () => setFilter("plant", state.plant === p.plant ? ALL : p.plant),
+    ariaLabel: state.plant === p.plant ? `Show all plants` : `Filter to ${p.plant}`,
     tip: `<b>${esc(p.plant)}</b><br>Median PO approval wait ${days(p.median_po_approval_wait_days)}<br>Median cycle time ${days(p.median_cycle_days)}<br>Touchless ${pct(p.touchless_rate)} · exceptions ${pct(p.exception_rate, 1)}`,
   })), { labelW: 110 });
 }
@@ -632,10 +703,100 @@ function renderConformance(d) {
 }
 
 // ---------- business case ----------
-function renderBusinessCase(d) {
-  const o = d.opportunities;
+// Same formula as value_case.lever_value: capture × (minutes × hourly / 60 + direct)
+function computeOpps(d, sc) {
+  const o = d.levers.map((lv) => {
+    let minutes = lv.minutes, capture = sc[lv.key] / 100, description = lv.description;
+    if (lv.key === "approval") {
+      const s = lv.sla[String(sc.approval)];
+      minutes = s.minutes; capture = 1;
+      description = `Delegation of authority, ${sc.approval}-day SLA, mobile approvals (≈${s.days_saved.toFixed(1)} days saved per approved PO)`;
+    }
+    const value = capture * ((minutes * sc.hourly) / 60 + lv.direct_inr);
+    return { key: lv.key, initiative: lv.initiative, description, effort: lv.effort, owner: lv.owner, annual_value_inr: value,
+      wave: lv.effort <= 2 ? "0-30 days" : lv.effort === 3 ? "31-60 days" : "61-90 days",
+      removed: lv.defect ? capture * lv.defect_count : 0 };
+  });
+  const sorted = o.map((x) => x.annual_value_inr).sort((a, b) => a - b);
+  const cut = sorted.length % 2 ? sorted[(sorted.length - 1) / 2] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+  o.forEach((x) => (x.quadrant = x.annual_value_inr >= cut ? (x.effort <= 2 ? "Quick win" : "Strategic bet") : (x.effort <= 2 ? "Fill-in" : "Plan later")));
+  return o.sort((a, b) => b.annual_value_inr - a.annual_value_inr);
+}
+
+// Inverse standard normal CDF (Acklam's rational approximation).
+function invNorm(p) {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const dd = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  p = Math.min(Math.max(p, 1e-9), 1 - 1e-9);
+  if (p < 0.02425) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((dd[0] * q + dd[1]) * q + dd[2]) * q + dd[3]) * q + 1); }
+  if (p > 1 - 0.02425) { const q = Math.sqrt(-2 * Math.log(1 - p)); return -(((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((dd[0] * q + dd[1]) * q + dd[2]) * q + dd[3]) * q + 1); }
+  const q = p - 0.5, r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+const sigmaOf = (dpmo) => invNorm(1 - dpmo / 1e6) + 1.5;
+
+function renderLevers(d) {
+  const o = computeOpps(d, state.sc);
+  const byKey = Object.fromEntries(o.map((x) => [x.key, x]));
+  const max = Math.max(...o.map((x) => x.annual_value_inr), 1);
+  const row = (key, label, sub, min, max_, step, val, shown, value) => `
+    <div class="lever"><label class="nm" for="lv-${key}">${esc(label)}<small>${esc(sub)}</small></label>
+      <input type="range" id="lv-${key}" data-k="${key}" min="${min}" max="${max_}" step="${step}" value="${val}">
+      <span class="pv">${shown}</span>
+      <span class="vb">${value == null ? "" : `<i style="width:${Math.max((value / max) * 100, 0.5)}%"></i>${fmtINR(value)}`}</span></div>`;
+  $("#levers").innerHTML = d.levers.map((lv) => {
+    const ui = LEVER_UI[lv.key], v = state.sc[lv.key];
+    return row(lv.key, ui.label, lv.initiative, ui.min ?? 0, ui.max ?? 100, ui.step ?? 5, v,
+      ui.unit === "%" ? v + "%" : v + (v === 1 ? " day" : " days"), byKey[lv.key].annual_value_inr);
+  }).join("") + row("hourly", "Loaded staff cost per hour", "Values all handling effort", 500, 1500, 50, state.sc.hourly, "₹" + state.sc.hourly, null);
+  document.querySelectorAll("#levers input").forEach((inp) => inp.addEventListener("input", (e) => {
+    state.sc[e.target.dataset.k] = +e.target.value;
+    updateScenario();
+  }));
+}
+
+function renderSimOut(d, o) {
   const total = o.reduce((a, x) => a + x.annual_value_inr, 0);
-  $("#bc-lede").innerHTML = `Seven initiatives worth <b>${fmtINR(total)} a year</b> (${pct(total / d.kpis.spend_inr, 2)} of addressable spend). Values are annualised from one year of data; the assumptions are listed at the bottom of the page.`;
+  const base = computeOpps(d, PRESETS.base).reduce((a, x) => a + x.annual_value_inr, 0);
+  const k = d.kpis, opps = k.cases * k.opportunities_per_case;
+  const removed = o.reduce((a, x) => a + x.removed, 0);
+  const dpmoAfter = Math.max(k.defects - removed, 0) / opps * 1e6;
+  const diff = total - base;
+  $("#sim-out").innerHTML = `<div class="hint">Annual value in this scenario</div>
+    <div class="tot">${fmtINR(total)} <span>/ year</span></div>
+    <div class="dl">${Math.abs(diff) < 1 ? "Same as the base case" : `<b>${diff > 0 ? "+" : "−"}${fmtINR(Math.abs(diff))}</b> vs the base case`} · ${pct(total / k.spend_inr, 2)} of spend</div>
+    <div class="ba">
+      <span>Sigma level</span><b>${k.sigma_level.toFixed(2)}σ → ${sigmaOf(dpmoAfter).toFixed(2)}σ</b>
+      <span>Defects per million opportunities</span><b>${fmtInt(k.dpmo)} → ${fmtInt(dpmoAfter)}</b>
+      <span>Defects removed per year</span><b>${fmtInt(removed)}</b>
+      <span>Quick-win value (0–30 days)</span><b>${fmtINR(o.filter((x) => x.wave === "0-30 days").reduce((a, x) => a + x.annual_value_inr, 0))}</b>
+    </div>`;
+}
+
+function updateScenario() {
+  const d = current();
+  document.querySelectorAll(".presets button").forEach((b) => b.setAttribute("aria-pressed",
+    String(SC_KEYS.every((k) => PRESETS[b.dataset.p][k] === state.sc[k]))));
+  // update lever readouts without rebuilding the sliders (keeps focus while dragging)
+  const o = computeOpps(d, state.sc);
+  const max = Math.max(...o.map((x) => x.annual_value_inr), 1);
+  o.forEach((x) => {
+    const inp = $(`#lv-${x.key}`); if (!inp) return;
+    const row = inp.closest(".lever"), v = state.sc[x.key];
+    row.querySelector(".pv").textContent = LEVER_UI[x.key].unit === "%" ? v + "%" : v + (v === 1 ? " day" : " days");
+    row.querySelector(".vb").innerHTML = `<i style="width:${Math.max((x.annual_value_inr / max) * 100, 0.5)}%"></i>${fmtINR(x.annual_value_inr)}`;
+  });
+  const hr = $("#lv-hourly"); if (hr) hr.closest(".lever").querySelector(".pv").textContent = "₹" + state.sc.hourly;
+  renderBusinessCase(d, o);
+  writeHash();
+}
+
+function renderBusinessCase(d, o = computeOpps(d, state.sc)) {
+  const total = o.reduce((a, x) => a + x.annual_value_inr, 0);
+  $("#bc-lede").innerHTML = `Seven initiatives worth <b>${fmtINR(total)} a year</b> in the current scenario (${pct(total / d.kpis.spend_inr, 2)} of addressable spend). Values are annualised from one year of data. Change the levers below to test your own assumptions.`;
+  renderSimOut(d, o);
 
   // matrix
   const W = 680, H = 340, m = { l: 72, r: 20, t: 14, b: 40 };
@@ -692,7 +853,7 @@ function renderFooter() {
   $("#foot").innerHTML = `<p><b>Data.</b> Synthetic, reproducible event log (seed 42) for a fictional manufacturer, with realistic process problems built in so the analysis has signal to find. Same format as a real ERP extract (case id, activity, timestamp, plus attributes).</p>
   <p><b>Assumptions.</b> Loaded staff cost ₹${fmtInt(a.hourly_cost_inr)}/hour · handling minutes per defect: ${Object.entries(a.handling_minutes).map(([k, v]) => `${k.replace(/_/g, " ")} ${v}`).join(", ")} ·
   late-payment interest ${pct(a.late_fee_per_month, 1)}/month · maverick price leakage ${pct(a.maverick_price_leakage)} · early-payment discount ${pct(a.early_payment_discount)}.
-  The value case applies capture rates of 60–80% and a 2-day approval SLA (see <code>p2p_excellence/value_case.py</code>).</p>
+  The base case applies capture rates of 60–100% and a 2-day approval SLA (see <code>p2p_excellence/value_case.py</code>); change them in the what-if simulator.</p>
   <p><b>Method.</b> Process discovery via the directly-follows graph and variant analysis · rule-based conformance checking · Lean waiting-time decomposition and process cycle efficiency · Six Sigma DPMO and sigma level (1.5σ shift) · I-MR control chart · Pareto analysis · value/effort prioritisation.</p>`;
 }
 
@@ -701,17 +862,49 @@ function render() {
   const d = current();
   renderKPIs(d); renderInsights(d); renderMap(d); renderVariants(d);
   renderBottlenecks(d); renderPlants(d); renderControl(d); renderWaste(d);
-  renderPareto(d); renderVendors(d); renderConformance(d); renderBusinessCase(d);
+  renderPareto(d); renderVendors(d); renderConformance(d);
+  renderLevers(d); updateScenario();
+}
+function renderFilters() {
+  const btns = (list, cur) => [ALL, ...list].map((x) =>
+    `<button type="button" data-v="${esc(x)}" aria-pressed="${x === cur}">${esc(x)}</button>`).join("");
+  $("#f-plant").innerHTML = btns(DATA.meta.plants, state.plant);
+  $("#f-cat").innerHTML = btns(DATA.meta.categories, state.cat);
+}
+function setFilter(kind, value) {
+  state[kind] = value; state.variant = null;
+  renderFilters(); render();
+}
+// Shareable state in the URL hash, e.g. #plant=Pune&cat=MRO&sc=80.60.70.2.60.100.70.900
+function writeHash() {
+  const q = new URLSearchParams();
+  if (state.plant !== ALL) q.set("plant", state.plant);
+  if (state.cat !== ALL) q.set("cat", state.cat);
+  if (SC_KEYS.some((k) => state.sc[k] !== PRESETS.base[k])) q.set("sc", SC_KEYS.map((k) => state.sc[k]).join("."));
+  const h = q.toString();
+  if (("#" + h) !== location.hash && !(h === "" && location.hash === "")) history.replaceState(null, "", h ? "#" + h : location.pathname + location.search);
+}
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const plant = q.get("plant"), cat = q.get("cat"), sc = q.get("sc");
+  state.plant = DATA.meta.plants.includes(plant) ? plant : ALL;
+  state.cat = DATA.meta.categories.includes(cat) ? cat : ALL;
+  state.sc = { ...PRESETS.base };
+  if (sc) sc.split(".").forEach((v, i) => { const n = +v; if (SC_KEYS[i] && Number.isFinite(n)) state.sc[SC_KEYS[i]] = n; });
+  state.sc.approval = Math.min(5, Math.max(1, Math.round(state.sc.approval)));
 }
 function init() {
   $("#meta").textContent = `${DATA.meta.company} · ${DATA.meta.period} · synthetic event log`;
-  const opts = (list) => [ALL, ...list].map((x) => `<option value="${esc(x)}">${x === ALL ? "All" : esc(x)}</option>`).join("");
-  $("#f-plant").innerHTML = opts(DATA.meta.plants);
-  $("#f-cat").innerHTML = opts(DATA.meta.categories);
-  $("#f-plant").addEventListener("change", (e) => { state.plant = e.target.value; state.variant = null; render(); });
-  $("#f-cat").addEventListener("change", (e) => { state.cat = e.target.value; state.variant = null; render(); });
-  $("#reset").addEventListener("click", () => { state.plant = state.cat = ALL; state.variant = null; $("#f-plant").value = $("#f-cat").value = ALL; render(); });
+  readHash();
+  renderFilters();
+  $("#f-plant").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setFilter("plant", b.dataset.v); });
+  $("#f-cat").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setFilter("cat", b.dataset.v); });
+  $("#reset").addEventListener("click", () => { state.plant = state.cat = ALL; state.variant = null; state.sc = { ...PRESETS.base }; renderFilters(); render(); });
+  document.querySelectorAll(".presets button").forEach((b) => b.addEventListener("click", () => {
+    state.sc = { ...PRESETS[b.dataset.p] }; renderLevers(current()); updateScenario();
+  }));
   $("#thr").addEventListener("input", (e) => { state.threshold = +e.target.value / 100; $("#thr-val").textContent = e.target.value + "%"; renderMap(current()); });
+  addEventListener("hashchange", () => { readHash(); renderFilters(); render(); });
   renderMapLegend(); renderFooter(); render();
 }
 init();
